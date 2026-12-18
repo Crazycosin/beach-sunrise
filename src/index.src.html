@@ -10,38 +10,42 @@
   body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #fff; }
   canvas { display: block; }
 
+  svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
   #title {
-    position: fixed; top: 20px; left: 24px;
-    font-size: 20px; letter-spacing: 4px; font-weight: 300;
-    text-shadow: 0 1px 8px rgba(0,0,0,.45);
-    pointer-events: none;
+    position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px;
+    padding: 22px 26px 50px; pointer-events: none; font-size: 16px; letter-spacing: 3px;
+    text-shadow: 0 1px 6px #061b23a8;
+    background: linear-gradient(#04262d66, transparent);
   }
-  #title small { display: block; font-size: 12px; letter-spacing: 1px; opacity: .7; margin-top: 6px; }
-
+  #title svg { width: 29px; height: 29px; color: #ffebb4; }
   #panel {
-    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
-    width: min(560px, calc(100% - 32px));
-    padding: 14px 18px 12px;
-    background: rgba(12, 18, 30, .38);
-    border: 1px solid rgba(255,255,255,.14);
-    border-radius: 14px;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    width: min(620px, calc(100% - 24px)); max-height: calc(100dvh - 68px); overflow: auto;
+    padding: 13px 19px;
+    background: linear-gradient(115deg, #082d35cc, #11232cbc);
+    border: 1px solid #fffffe38; border-radius: 20px;
+    box-shadow: 0 10px 32px #102a3526, inset 0 1px #ffffff14;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   #clock { font-size: 26px; font-variant-numeric: tabular-nums; font-weight: 300; letter-spacing: 1px; }
-  #phase { font-size: 14px; opacity: .85; margin-left: 10px; }
-  .btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  #phase { font-size: 13px; color: #ffe2aa; margin-left: 10px; }
+  .btns { display: flex; gap: 5px; align-items: center; }
   button {
-    font: inherit; font-size: 13px; color: #fff; cursor: pointer;
-    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
-    border-radius: 8px; padding: 5px 10px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    font: inherit; font-size: 13px; color: #fff; cursor: pointer; white-space: nowrap;
+    background: #ffffff10; border: 1px solid transparent; border-radius: 8px; padding: 5px 10px;
   }
-  button:hover { background: rgba(255,255,255,.16); }
-  button.on { background: rgba(255,255,255,.28); border-color: rgba(255,255,255,.4); }
-
-  .track { position: relative; margin: 12px 0 18px; }
+  button:hover { background: #ffffff26; }
+  button.on { color: #103e40; background: #ffebbb; }
+  #view { position: fixed; top: 18px; right: 22px; z-index: 1; padding: 9px; border-radius: 50%; background: #09282f80; border-color: #ffffff45; }
+  #view:hover { background: #09282fbe; }
+  #view[aria-expanded=false] { opacity: 0.45; }
+  #view[aria-expanded=false]:hover { opacity: 1; }
+  #view[aria-expanded=false] ~ #title, #view[aria-expanded=false] ~ #panel { display: none; }
+  .track { position: relative; margin: 12px 0 30px; }
   input[type=range] {
-    -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; outline: none; margin: 0;
+    display: block; -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 3px; margin: 0; cursor: pointer;
     background: linear-gradient(to right,
       #1a2340 0%, #ff8a50 4%, #ffc48e 9%, #7fb5ea 16%, #4f93e6 41%,
       #8fbde9 66%, #ffb070 74%, #ff6a3a 78%, #3a2a50 83%, #1a2340 90%, #1a2340 100%);
@@ -54,16 +58,44 @@
     width: 16px; height: 16px; border: none; border-radius: 50%;
     background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); cursor: pointer;
   }
-  .tick { position: absolute; top: 12px; font-size: 11px; opacity: .65; transform: translateX(-50%); white-space: nowrap; }
-  .foot { flex-wrap: wrap; row-gap: 6px; }
-  .quality { align-items: center; }
-  .quality button { padding: 3px 10px; font-size: 12px; }
-  .weather { margin: -6px 0 10px; }
-  .wx { justify-content: flex-start; align-items: center; }
-  .wx button { padding: 3px 9px; font-size: 12px; }
-  .ql { font-size: 12px; opacity: .75; margin-right: 2px; }
-  #fps { font-size: 11px; opacity: .6; margin-left: 6px; font-variant-numeric: tabular-nums; min-width: 44px; }
-  #hint { font-size: 11px; opacity: .55; }
+  .tick { position: absolute; top: 10px; font-size: 11px; opacity: .72; transform: translateX(-50%); white-space: nowrap; }
+  .foot { flex-wrap: wrap; row-gap: 8px; }
+  .foot button { padding: 3px 8px; font-size: 12px; }
+  .weather { margin-bottom: 9px; }
+  .wx { width: 100%; }
+  .wx button { flex: 1; padding: 5px 0; }
+  .ql { font-size: 12px; opacity: .77; margin-right: 5px; }
+  #fps { font-size: 11px; opacity: .65; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  #hint button { background: transparent; padding: 3px 4px; }
+  #hint button:hover { background: #ffffff15; }
+  kbd { border: 1px solid #ffffff50; color: #ffe6ad; border-radius: 4px; font: 11px system-ui; padding: 0 4px; }
+  @media (max-width: 585px) {
+    #title { padding: 15px 16px 32px; font-size: 14px; }
+    #view { top: 12px; right: 14px; }
+    #panel { padding: 10px 12px; bottom: max(10px, env(safe-area-inset-bottom)); }
+    #panel > .row:first-child { flex-wrap: wrap; gap: 6px; }
+    #clock { font-size: 21px; }
+    #phase { font-size: 12px; margin-left: 5px; }
+    .btns { gap: 3px; }
+    .btns button { font-size: 12px; padding: 4px 6px; }
+    .wx .ql, #hint .ql { display: none; }
+    .wx button { flex-direction: column; gap: 2px; }
+    .foot { row-gap: 4px; }
+  }
+  @media (max-width: 446px) {
+    #panel > .row:first-child { flex-wrap: nowrap; white-space: nowrap; }
+    #panel > .row:first-child .btns { flex: 1; }
+    #panel > .row:first-child button { flex: 1; padding: 5px 1px; font-size: 11px; }
+    .track { margin-bottom: 28px; }
+    #hint { width: 100%; justify-content: space-around; }
+    #hint button { flex: 1; background: #ffffff0c; min-height: 29px; }
+    .quality { width: 100%; }
+    .quality button { flex: 1; }
+    #fps { text-align: right; min-width: 42px; }
+  }
+  @media (max-width: 357px) {
+    #phase, kbd { display: none; }
+  }
   #status {
     position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
     padding: 24px; text-align: center; font-size: 15px; line-height: 1.8; letter-spacing: 1px;
@@ -73,7 +105,13 @@
 </style>
 </head>
 <body>
-<div id="title">海边 · 日出到日落<small>Three.js</small></div>
+<button id="view" aria-expanded="true" aria-controls="panel" aria-label="隐藏控制面板" title="隐藏控制面板 (H)">
+  <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+</button>
+<div id="title">
+  <svg viewBox="0 0 28 28"><path d="M3 17h22M6 21h16M11 25h6M8 17a6 6 0 1 1 12 0M14 3v4M4 8l3 3m17-3-3 3"/></svg>
+  海边 · 日出到日落
+</div>
 <div id="status">正在加载场景…</div>
 <script>
   // 加载提示与出错提示：出了问题就把原因显示出来，而不是留下一片黑屏
@@ -103,7 +141,7 @@
     <div><span id="clock">05:00</span><span id="phase">黎明</span></div>
     <div class="btns">
       <button id="play">⏸ 暂停</button>
-      <button id="realtime" title="与电脑时钟同步，按真实速度运行">🕐 实时</button>
+      <button id="realtime" title="与电脑时钟同步，按真实速度运行">实时</button>
       <button data-s="0.5">0.5×</button>
       <button data-s="1" class="on">1×</button>
       <button data-s="2">2×</button>
@@ -111,7 +149,7 @@
     </div>
   </div>
   <div class="track">
-    <input type="range" id="timeline" min="0" max="1000" step="1" value="0">
+    <input type="range" id="timeline" aria-label="一天中的时间" min="0" max="1000" step="1" value="0">
     <span class="tick" id="tRise">日出</span>
     <span class="tick" id="tNoon">正午</span>
     <span class="tick" id="tSet">日落</span>
@@ -119,12 +157,12 @@
   <div class="row weather">
     <div class="btns wx">
       <span class="ql">天气</span>
-      <button data-w="clear">☀️ 晴</button>
-      <button data-w="cloudy">⛅ 多云</button>
-      <button data-w="overcast">☁️ 阴</button>
-      <button data-w="drizzle">🌦️ 小雨</button>
-      <button data-w="rain">🌧️ 暴雨</button>
-      <button data-w="storm">⛈️ 雷暴</button>
+      <button data-w="clear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>晴</button>
+      <button data-w="cloudy"><svg viewBox="0 0 24 24"><path d="M7 19a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10 1h1a3.5 3.5 0 0 1 0 7ZM13 6a4 4 0 0 1 7 4M16 1v1m6 1-1 1m1 5h1"/></svg>多云</button>
+      <button data-w="overcast"><svg viewBox="0 0 24 24"><path d="M6 18a4 4 0 0 1 0-8 6 6 0 0 1 12-1 4.5 4.5 0 0 1 0 9Z"/></svg>阴</button>
+      <button data-w="drizzle"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 0-8 6.3 6.3 0 0 1 12 1 3.5 3.5 0 0 1 0 7ZM9 18l-1 2m8-2-1 2"/></svg>小雨</button>
+      <button data-w="rain"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 0-8 6.3 6.3 0 0 1 12 1 3.5 3.5 0 0 1 0 7ZM7 17l-2 4m8-4-2 5m8-5-2 4"/></svg>暴雨</button>
+      <button data-w="storm"><svg viewBox="0 0 24 24"><path d="M6 15a4 4 0 0 1 0-8 6.3 6.3 0 0 1 12 1 3.5 3.5 0 0 1 0 7m-5-4-4 6h5l-4 6"/></svg>雷暴</button>
     </div>
   </div>
   <div class="row foot">
@@ -135,7 +173,12 @@
       <button data-q="low">低</button>
       <span id="fps"></span>
     </div>
-    <div id="hint">拖动环顾 · 空格暂停 · G 海鸥 · T 翻身海龟 · N 海龟之夜</div>
+    <div id="hint" class="btns">
+      <span class="ql">拖动环顾 · 缩放靠岸</span>
+      <button data-event="KeyG"><kbd>G</kbd>海鸥捉蟹</button>
+      <button data-event="KeyT"><kbd>T</kbd>海龟翻身</button>
+      <button data-event="KeyN"><kbd>N</kbd>海龟之夜</button>
+    </div>
   </div>
 </div>
 
@@ -229,9 +272,21 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x000000, 0.0045);
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 5000);
-camera.position.set(0, 6.8, 46);     // 站在椰林后面，透过树干看海
+// 竖屏从左侧椰树旁看海，保留沙滩活动区。用户转动过镜头后，调整窗口不重置视角。
+let framedByUser = false, skyYaw = 0;
+function frameBeach() {
+  const narrow = 1 - smoothstep(0.48, 1.14, camera.aspect);
+  camera.fov = 55 + 9 * narrow;
+  if (!framedByUser) {
+    camera.position.set(-9.6 * narrow, 8.2 + 3 * narrow, 41.5 + 8.5 * narrow);
+    skyYaw = Math.atan2(camera.position.x, camera.position.z) - narrow * 0.05;
+  }
+  camera.updateProjectionMatrix();
+}
+frameBeach();
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 3, 0);
+controls.addEventListener('start', () => { framedByUser = true; });
+controls.target.set(0, 3.65, 0);
 controls.enableDamping = true;
 controls.enablePan = false;
 controls.minDistance = 8;
@@ -242,7 +297,81 @@ controls.minAzimuthAngle = -1.0;
 controls.maxAzimuthAngle = 1.0;
 controls.update();
 
+// 缩近时平移相机与环绕中心，避免近景只看得到天空。两者同移，不改变用户选择的角度。
+function focusShore() {
+  const near = 1 - smoothstep(9, 36, controls.getDistance());
+  const y = 3.65 - 2.69 * near, z = (shoreZ(0) + 2.2) * near;
+  camera.position.y += y - controls.target.y;
+  camera.position.z += z - controls.target.z;
+  controls.target.set(0, y, z);
+}
+
 const qualityMats = [];   // 随画质切换着色器细节（QUALITY 宏）的材质
+
+// 沿岸每半米一个采样点。第一行记录水位、水膜、流速和湿痕，第二行记录波峰偏移和三列浪的强度。
+// 动物和着色器共用同一条水线，整张纹理只有 8 KB。
+const SURF_WIDTH = 1024, SURF_SPAN = 512;
+const surfBytes = new Uint8Array(SURF_WIDTH * 8);
+const surfMap = new THREE.DataTexture(surfBytes, SURF_WIDTH, 2);
+surfMap.minFilter = surfMap.magFilter = THREE.LinearFilter;
+const waterline = new Float32Array(SURF_WIDTH), film = new Float32Array(SURF_WIDTH);
+const damp = new Float32Array(SURF_WIDTH), flow = new Float32Array(SURF_WIDTH);
+const phase = new THREE.Vector3(), skew = new THREE.Vector3(-0.036, 0.084, -0.31);
+let surfReady = false;
+const pack = x => Math.round(255 * Math.min(1, Math.max(0, x)));
+function sampleShore(x, field = waterline) {
+  const u = THREE.MathUtils.clamp((x / SURF_SPAN + 0.5) * SURF_WIDTH - 0.5, 0, SURF_WIDTH - 1);
+  const i = Math.floor(u);
+  return THREE.MathUtils.lerp(field[i], field[Math.min(i + 1, SURF_WIDTH - 1)], u - i);
+}
+function runup(ph) {
+  // 陡峭的前沿快速涌上，回流持续更久。下道浪抵达之前先退到低水位。
+  const a = THREE.MathUtils.euclideanModulo(ph + 1.25, 2 * Math.PI) - 1.95;
+  return Math.exp(-a * a * (a < 0 ? 1.8 : 0.54));
+}
+function updateSurf(dt) {
+  const t = U.uSeaTime.value, wind = U.uWindTime.value, chop = W.chop;
+  phase.set(1.32 * t + 0.68 * Math.sin(0.22 * t),
+            0.98 * t + 0.68 * Math.sin(0.22 * t + 2.1) + 2.32,
+            1.87 * t + 0.68 * Math.sin(0.22 * t + 4.2) + 4.64);
+  const blend = 1 - Math.exp(-dt * 9);
+  for (let i = 0; i < SURF_WIDTH; i++) {
+    const x = ((i + 0.5) / SURF_WIDTH - 0.5) * SURF_SPAN;
+    const bend = (noise2(x * 0.045, t * 0.061) - 0.5) * 2.9
+               + (noise2(x * 0.17, wind * 0.16) - 0.5) * (0.36 + 0.52 * chop);
+    const a = noise2(x * 0.042, t * 0.17), b = noise2(x * 0.042 + 7, t * 0.17 + 3);
+    const waves = (0.44 + 0.94 * a) * runup(phase.x + x * skew.x + bend)
+                + (0.44 + 0.94 * b) * runup(phase.y + x * skew.y + bend * 0.7);
+    const level = -0.036 + 0.14 * chop + 0.036 * Math.sin(t * 0.35 + x * 0.02)
+                + (0.082 + 0.203 * chop) * waves;
+    if (surfReady && dt > 0) {
+      flow[i] += ((level - waterline[i]) / dt - flow[i]) * blend;
+      film[i] = Math.max(level, film[i] - dt * (0.064 + 0.04 * chop));
+      damp[i] = Math.max(level, damp[i] - dt * 0.013);
+    } else if (!surfReady) {
+      film[i] = level;
+      damp[i] = Math.max(level, 0.16 + 0.29 * chop);
+    }
+    waterline[i] = level;
+    const j = 4 * i, k = j + SURF_WIDTH * 4;
+    surfBytes[j] = pack(level + 0.1);
+    surfBytes[j + 1] = pack(film[i] + 0.1);
+    surfBytes[j + 2] = pack(0.5 + flow[i]);
+    surfBytes[j + 3] = pack(damp[i] + 0.1);
+    surfBytes[k] = pack(0.5 + bend * 0.25);
+    surfBytes[k + 1] = pack(a);
+    surfBytes[k + 2] = pack(b);
+    surfBytes[k + 3] = pack(noise2(x * 0.042 + 14, t * 0.17 + 6));
+  }
+  surfReady = true;
+  surfMap.needsUpdate = true;
+}
+
+// 水下礁盘和露出海面的岩石共享中心及半径。
+const reefs = [
+  new THREE.Vector3(-19.6, shoreZ(-19.6) - 8.1, 2.32),
+  new THREE.Vector3(24.5, shoreZ(24.5) - 5.2, 1.6),
+];
 
 // ---------- 共享 uniforms ----------
 const U = {
@@ -263,6 +392,17 @@ const U = {
   uRain: { value: 0 },
   uWetness: { value: 0 },
   uSea: { value: 1 },
+  uChop: { value: 0.25 },
+  uSeaTime: { value: 0 },
+  uWindTime: { value: 0 },
+  uSurf: { value: surfMap },
+  uPhase: { value: phase },
+  uSkew: { value: skew },
+  uReefs: { value: reefs },
+  uWash: { value: new THREE.Vector3() },   // 冲上海龟的那道浪：中心 x、z 和浪高
+  uStroke: { value: new THREE.Vector4(0, 0, -2, 0) },
+  uGullContact: { value: new THREE.Vector4(0, 0, 0, 0) },
+  uTurtleContact: { value: new THREE.Vector4(0, 0, 0, 0) },
   uFlash: { value: 0 },
   uFog: { value: 0 },
   uWind: { value: 1 },
@@ -282,6 +422,10 @@ uniform vec3 uSunDir, uMoonDir, uZenith, uHorizon, uSunColor;
 uniform float uGlow, uNight, uSunVis, uCloudLight, uSunI, uMoonI, uCloudTime, uCloudCover;
 // 天气：阴天程度、风暴暗度、雨量、地面湿度、海况（浪高倍数）、闪电亮度、雾
 uniform float uOvercast, uStorm, uRain, uWetness, uSea, uFlash, uFog;
+uniform float uChop, uSeaTime, uWindTime;
+uniform sampler2D uSurf;
+uniform vec3 uPhase, uSkew;
+uniform vec3 uWash;
 
 float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 float hash13(vec3 p3){ p3 = fract(p3 * 0.1031); p3 += dot(p3, p3.zyx + 31.32); return fract((p3.x + p3.y) * p3.z); }
@@ -318,7 +462,7 @@ float sandH(vec2 p){
 // 天空底色：天顶/地平线渐变 + 太阳周围的辉光
 vec3 skyBase(vec3 dir){
   float hp = max(dir.y, 0.0);
-  vec3 col = mix(uHorizon, uZenith, pow(hp, 0.5));
+  vec3 col = mix(uHorizon, uZenith, pow(hp, 0.42));
   float cosA = dot(dir, uSunDir);
   float sunUp = smoothstep(-0.3, 0.0, uSunDir.y);
   float band = exp(-hp * 5.0);
@@ -390,26 +534,26 @@ vec4 cirrusLayer(vec3 dir){
 // Gerstner 波：x=方向角(相对+z), y=波长, z=振幅, w=陡度
 const int NW = 9;
 const vec4 WAVES[9] = vec4[9](
-  vec4( 0.00, 41.0, 0.50, 0.75),
-  vec4( 0.42, 26.0, 0.30, 0.80),
-  vec4(-0.55, 19.0, 0.24, 0.80),
-  vec4( 0.95, 13.0, 0.15, 0.75),
-  vec4(-1.15,  9.5, 0.10, 0.70),
-  vec4( 0.25,  7.1, 0.07, 0.70),
-  vec4(-0.35,  5.0, 0.05, 0.65),
-  vec4( 1.40,  3.6, 0.035, 0.60),
-  vec4(-0.80,  2.7, 0.025, 0.60)
+  vec4( 0.08, 45.0, 0.62, 0.78),
+  vec4( 0.43, 28.0, 0.36, 0.75),
+  vec4(-0.48, 19.0, 0.28, 0.74),
+  vec4( 0.82, 13.0, 0.16, 0.67),
+  vec4( 1.22,  9.5, 0.11, 0.63),
+  vec4( 0.29,  7.1, 0.08, 0.60),
+  vec4(-0.54,  5.2, 0.05, 0.53),
+  vec4( 1.08,  3.7, 0.04, 0.50),
+  vec4( 0.61,  2.7, 0.03, 0.45)
 );
 // 低频噪声扭曲相位，让波峰线弯曲、断续，而不是一条条平行直线
 vec2 waveWarp(vec2 p){
-  return (vec2(vnoise(p * 0.006 + vec2(uTime * 0.010, 0.0)),
-               vnoise(p * 0.006 + vec2(9.1, -uTime * 0.012))) - 0.5) * 16.0;
+  return (vec2(vnoise(p * 0.012 + vec2(uWindTime * 0.024, 0.0)),
+               vnoise(p * 0.014 + vec2(9.1, -uSeaTime * 0.042))) - 0.5) * (10.0 + 9.0 * uChop);
 }
 // 振幅随位置和时间缓慢起伏，形成一组大一组小的浪群
 vec3 waveMods(vec2 p){
-  return vec3(vnoise(p * 0.010 + vec2(uTime * 0.020, 0.0)),
-              vnoise(p * 0.017 + vec2(5.2, -uTime * 0.015)),
-              vnoise(p * 0.007 + vec2(-uTime * 0.012, 2.7)));
+  return vec3(vnoise(p * 0.015 + vec2(0.0, -uSeaTime * 0.042)),
+              vnoise(p * 0.025 + vec2(5.2, -uSeaTime * 0.055)),
+              vnoise(p * 0.035 + vec2(-uWindTime * 0.084, 2.7)));
 }
 float waveMod(vec3 m, int i){
   int r = i % 3;
@@ -418,46 +562,58 @@ float waveMod(vec3 m, int i){
   return (0.3 + 1.4 * s) * (0.75 + 0.25 * sin(uTime * 0.07 * (fi + 1.0) + fi));
 }
 
-// 近岸碎浪：两列周期不同、强弱随机的浪叠加，到达时间也带随机抖动
-float breakerNoise(float x){ return vnoise(vec2(x * 0.05, uTime * 0.04)) * 5.0 + vnoise(vec2(x * 0.15, 3.0)) * 1.5; }
-float breakerZone(float depth0){ return smoothstep(0.15, 0.6, depth0) * (1.0 - smoothstep(1.2, 2.6, depth0)); }
-float trainPhase(int k, float bn){
-  float fk = float(k);
-  float om = k == 0 ? 1.3 : 1.02;
-  return uTime * om + bn * (1.0 + 0.4 * fk) + 1.6 * sin(uTime * 0.11 + fk * 2.3)
-       + 2.5 * vnoise(vec2(uTime * 0.05, fk * 5.0 + 1.0));
+float coastalU(float x){ return x / ${SURF_SPAN.toFixed(1)} + 0.5; }
+vec4 shoreState(float x){
+  return texture2D(uSurf, vec2(coastalU(x), 0.25)) - vec4(0.1, 0.1, 0.5, 0.1);
 }
-float trainAmp(float x, int k){
-  float fk = float(k);
-  return 0.25 + vnoise(vec2(x * 0.025 + fk * 7.0, uTime * 0.09 + fk * 3.0));
-}
+
 struct Breaker { float h; float dhdd; float front; float trail; };
 Breaker breakers(vec2 p, float depth0){
   Breaker b = Breaker(0.0, 0.0, 0.0, 0.0);
-  float zone = breakerZone(depth0);
-  if (zone <= 0.0) return b;
-  float d = shoreZ(p.x) - p.y;          // 离岸距离
-  float bn = breakerNoise(p.x);
-  for (int k = 0; k < 2; k++) {
-    float kk = k == 0 ? 0.55 : 0.41;
-    float ph = d * kk + trainPhase(k, bn);
-    float amp = trainAmp(p.x, k);
-    float s = 0.5 + 0.5 * sin(ph);
-    b.h += pow(s, 5.0) * 0.30 * uSea * amp * zone;
-    b.dhdd += 0.30 * uSea * amp * zone * 5.0 * pow(s, 4.0) * 0.5 * cos(ph) * kk;
-    float vis = smoothstep(0.45, 0.95, amp);
-    b.front = max(b.front, pow(s, 14.0) * vis);
-    b.trail = max(b.trail, (1.0 - smoothstep(0.0, 1.8, mod(ph - 1.5707963, 6.2831853))) * vis);
+  // 浅滩、沙坝上先碎，风暴时破碎带向外海扩展。
+  float zone = smoothstep(0.04, 0.48 + 0.34 * uChop, depth0)
+             * (1.0 - smoothstep(0.68 + 1.95 * uChop, 1.7 + 2.65 * uChop, depth0));
+  if (zone < 0.001) return b;
+  float d = shoreZ(p.x) - p.y;
+  vec4 train = texture2D(uSurf, vec2(coastalU(p.x), 0.75));
+  float bend = (train.r - 0.5) * 4.0;
+  vec3 arrival = uPhase + uSkew * p.x + bend * vec3(1.0, 0.7, 0.4);
+  vec3 strength = 0.44 + 0.94 * train.gba;
+  // 浪越接近浅滩，波长越短。沙坝与局部风场让相邻浪峰错开。
+  float offshore = smoothstep(0.0, 8.0, d);
+  float refraction = (sandBars(p.x, d) * 1.8 + (vnoise(p * 0.13 - uSeaTime * 0.18) - 0.5) * 0.78) * offshore;
+  for (int k = 0; k < 3; k++) {
+    float freq = k == 0 ? 0.48 : (k == 1 ? 0.31 : 0.67);
+    float weight = k == 0 ? 1.0 : (k == 1 ? 0.78 : 0.42 * uChop);
+    float ph = (d + 1.65 * offshore + refraction) * freq + arrival[k];
+    float a = mod(ph + 3.141593, 6.283185) - 3.141593;
+    float amp = strength[k];
+    // 迎岸面陡、背面缓。峰顶翻白，已经破碎的水在背面摊开。
+    float width = a < 0.0 ? 0.43 - 0.16 * uChop : 0.73;
+    float ridge = exp(-0.5 * a * a / (width * width));
+    float h = (0.16 + 1.28 * uChop) * weight * amp * zone * ridge;
+    b.h += h;
+    b.dhdd -= h * a * freq / (width * width);
+    float breaking = zone * smoothstep(0.5, 1.22, amp * weight + 0.24 * uChop + 0.21 * refraction);
+    b.front = max(b.front, breaking * exp(-9.0 * (a + 0.08) * (a + 0.08)));
+    b.trail = max(b.trail, breaking * smoothstep(-0.52, 0.0, a) * (1.0 - smoothstep(0.1, 1.65 + uChop, a)));
   }
+  // 不让两道交叠的浪在浅水处堆成水柱。
+  float limit = 1.0 / (1.0 + 0.48 * b.h / max(depth0, 0.1));
+  b.h *= limit;
+  b.dhdd *= limit * limit;
   return b;
 }
-// 冲上沙滩的水位：每道浪的大小不同，冲得远近也不同
+// 同一道局部涌浪驱动水面、泡沫和湿沙。
+float washCrest(vec2 p){
+  if (uWash.z <= 0.0) return 0.0;
+  vec2 d = p - uWash.xy;
+  d.y += 0.045 * d.x * d.x + 0.18 * sin(d.x * 1.5);
+  d *= vec2(0.18, d.y > 0.0 ? 0.85 : 0.36);
+  return uWash.z * exp(-dot(d, d));
+}
 float swashLevel(vec2 p){
-  float bn = breakerNoise(p.x);
-  float s = 0.04 * sin(uTime * 0.35 + p.x * 0.02);
-  for (int k = 0; k < 2; k++)
-    s += 0.10 * mix(1.0, uSea, 0.6) * trainAmp(p.x, k) * pow(0.5 + 0.5 * sin(trainPhase(k, bn) - 0.4), 3.0);
-  return s;
+  return shoreState(p.x).r + washCrest(p);
 }
 `;
 
@@ -517,102 +673,149 @@ scene.add(sky);
 
 // ---------- 海面 ----------
 const WATER_VS = /* glsl */`
-varying vec3 vWorld;
-varying vec2 vBase;
-varying vec3 vMods;
-varying vec2 vWarp;
-varying float vCrest;
+uniform vec4 uStroke;
+uniform vec3 uReefs[${reefs.length}];
+varying vec3 vWorld, vWaveNormal;
+varying vec2 vBase, vFoam;
+varying float vCrest, vWake;
+#ifdef SEA_SPRAY
+  varying float vMist;
+#endif
 void main(){
   vec4 wp = modelMatrix * vec4(position, 1.0);
   vec2 p = wp.xz;
+  #ifdef SEA_SPRAY
+    float seed = position.y;
+    float age = fract(uTime * (1.32 + 0.87 * seed) + seed * 79.0);
+    wp.y = 0.0;
+    p.y += 1.45 * age;
+    wp.z = p.y;
+  #endif
   float depth0 = -sandH(p);
-  float shoal = smoothstep(0.1, 4.5, depth0);
+  float shoal = smoothstep(0.15, 3.9, depth0);
   float camDist = length(p - cameraPosition.xz);
   vec3 m = waveMods(p);
-  vec2 warp = waveWarp(p);
-  vec2 pw = p + warp;
+  vec2 pw = p + waveWarp(p);
   vec3 disp = vec3(0.0);
-  float ampSum = 0.0;
+  vec3 n = vec3(0.0, 1.0, 0.0);
+  // 位移与解析法线共用同一套相位，避免逐像素再做一次波谱叠加。
   for (int i = 0; i < NW; i++) {
     vec4 w = WAVES[i];
     float k = 6.2831853 / w.y;
-    float om = sqrt(9.8 * k);
     vec2 D = vec2(sin(w.x), cos(w.x));
-    float fade = 1.0 - smoothstep(w.y * 6.0, w.y * 22.0, camDist);
-    float A = w.z * waveMod(m, i) * shoal * fade * uSea;     // 海况越差浪越高
-    float f = k * dot(D, pw) - om * uTime + float(i) * 1.7;
-    disp.xz += (w.w / uSea) * A * D * cos(f);               // 陡度同比缩小，避免波峰打结
-    disp.y += A * sin(f);
-    ampSum += w.z * fade;
+    float fade = 1.0 - smoothstep(w.y * 9.0, w.y * 26.0, camDist);
+    float windWave = smoothstep(2.0, 4.0, float(i));
+    float energy = mix(uSea * shoal, (0.24 + 2.45 * uChop) * smoothstep(0.1, 2.0, depth0), windWave);
+    float A = w.z * waveMod(m, i) * energy * fade;
+    float f = k * dot(D, pw) - sqrt(9.8 * k) * mix(uSeaTime, uWindTime, windWave) + float(i) * 1.7;
+    float crest = A * sin(f), slope = A * cos(f);
+    float steep = w.w * (0.78 + 0.32 * uChop);
+    disp.xz += steep * D * slope;
+    disp.y += crest;
+    n.xz -= D * k * slope;
+    n.y -= steep * k * crest;
   }
-  vCrest = disp.y / max(ampSum, 0.001);
-  disp.y += breakers(p, depth0).h;
-  disp.y += swashLevel(p) * (1.0 - smoothstep(0.5, 5.0, depth0));
+  // 多道短浪迎面挤压处先冒白帽。
+  vCrest = 1.0 - n.y + 0.095 * disp.y;
+  Breaker br = breakers(p, depth0);
+  // 浪唇向岸探出，迎浪面变陡。限制水平压缩，避免相邻网格翻转。
+  float curl = (0.22 + 0.21 * uChop) * smoothstep(0.17, 0.86, depth0);
+  disp.z += curl * br.h;
+  n.y -= curl * br.dhdd;
+  n.z += br.dhdd;
+  vFoam = vec2(br.front, br.trail);
+  disp.y += br.h;
+  float impact = 0.0;
+  // 撞在迎海面的水抬高，白沫沿石头两侧绕向岸边。没有浪撞击时只剩零星回旋的泡沫。
+  for (int i = 0; i < ${reefs.length}; i++) {
+    vec2 delta = p + disp.xz - uReefs[i].xy;
+    float radius = uReefs[i].z;
+    if (dot(delta, delta) > 30.0) continue;
+    float r = length(delta);
+    vec2 radial = delta / max(0.1, r);
+    float seaward = 0.5 - 0.5 * radial.y;
+    float edge = r - 0.75 * radius;
+    float run = smoothstep(0.02, 0.47, br.h + 0.16 * vCrest);
+    float rim = 1.0 - smoothstep(0.08, 1.0 + 1.3 * run, abs(edge));
+    float wrap = 0.5 + 0.5 * sin(4.2 * edge + 3.8 * radial.y - 4.7 * uSeaTime);
+    float hit = rim * run * seaward;
+    impact = max(impact, hit);
+    disp.y += hit * (0.19 + 0.42 * uChop) + 0.095 * rim * wrap;
+    n.xz += radial * rim * (0.09 + 0.5 * hit);
+    vFoam.x = max(vFoam.x, rim * (0.24 + 0.38 * wrap) + hit);
+    vFoam.y = max(vFoam.y, rim * (0.67 + 0.33 * wrap));
+  }
+  if (depth0 < 2.4) {
+    float level = swashLevel(p);
+    disp.y += level * (1.0 - smoothstep(0.5, 2.4, depth0));
+    n.x -= (swashLevel(p + vec2(0.5, 0.0)) - level) * 2.0 * (1.0 - smoothstep(0.42, 1.6, depth0));
+  }
+  // 鳍拍入水的涟漪从落水点扩散，不跟着海龟一起平移。
+  float ageWave = uTime - uStroke.z;
+  vWake = 0.0;
+  if (ageWave < 1.0) {
+    vec2 delta = p - uStroke.xy;
+    float r = length(delta);
+    float q = (r - 0.84 - ageWave * 2.35) * 2.7;
+    vWake = exp(-q * q) * uStroke.w * smoothstep(0.0, 0.12, ageWave) * (1.0 - smoothstep(0.22, 1.0, ageWave));
+    disp.y += 0.084 * vWake;
+    n.xz += 0.45 * q * vWake * delta / max(r, 0.01);
+  }
+  vWaveNormal = vec3(n.x, max(0.24, n.y), n.z);
   wp.xyz += disp;
   vWorld = wp.xyz;
   vBase = p;
-  vMods = m;
-  vWarp = warp;
+  #ifdef SEA_SPRAY
+    // 只在正在破碎的浪唇上扬起飞沫，随风向右飘散。
+    float plume = smoothstep(0.23, 0.93, br.front + impact) * smoothstep(0.38, 0.95, uChop);
+    vMist = plume * sin(age * 3.141593) * (0.45 + 0.55 * seed);
+    wp.x += age * (1.2 + seed) * uChop;
+    wp.y += 4.0 * age * (1.0 - age) * (0.18 + seed * (0.73 + 1.95 * impact)) * plume;
+    gl_PointSize = clamp((56.0 + 325.0 * age) / max(camDist, 1.0), 1.0, 11.0);
+  #endif
   gl_Position = projectionMatrix * viewMatrix * wp;
 }`;
 
 const WATER_FS = /* glsl */`
 uniform vec3 uDeep, uShallow, uFoamCol;
-varying vec3 vWorld;
-varying vec2 vBase;
-varying vec3 vMods;
-varying vec2 vWarp;
-varying float vCrest;
+varying vec3 vWorld, vWaveNormal;
+varying vec2 vBase, vFoam;
+varying float vCrest, vWake;
 void main(){
   vec2 p = vBase;
-  vec2 pw = p + vWarp;
   float sh = sandH(p);
   float depth0 = -sh;
   float depth = vWorld.y - sh;
   if (depth < -0.02) discard;
   float dist = length(vWorld - cameraPosition);
-  float shoal = smoothstep(0.1, 4.5, depth0);
+  vec3 n = vWaveNormal;
+  vec4 tide = shoreState(p.x);
+  float thin = 1.0 - smoothstep(0.05, 0.85, depth);
+  float ebb = smoothstep(0.008, 0.12, -tide.b) * thin;
+  float surge = smoothstep(0.015, 0.19, tide.b) * thin;
 
-  // 法线：Gerstner 波（随距离淡出短波以防闪烁）
-  vec3 n = vec3(0.0, 1.0, 0.0);
-  for (int i = 0; i < NW; i++) {
-    #if QUALITY == 0
-    if (i >= 6) break;
-    #endif
-    vec4 w = WAVES[i];
-    float k = 6.2831853 / w.y;
-    float om = sqrt(9.8 * k);
-    vec2 D = vec2(sin(w.x), cos(w.x));
-    float fadeN = 1.0 - smoothstep(w.y * 10.0, w.y * 45.0, dist);
-    float WA = k * w.z * waveMod(vMods, i) * shoal * fadeN * uSea;
-    float f = k * dot(D, pw) - om * uTime + float(i) * 1.7;
-    float c = cos(f);
-    n.x -= D.x * WA * c;
-    n.z -= D.y * WA * c;
-    n.y -= (w.w / uSea) * WA * sin(f);
-  }
-  Breaker br = breakers(p, depth0);
-  n.z += br.dhdd;
-
-  // 细碎涟漪
+  // 顺风细纹，远处逐渐消隐，保留成组的涌浪。
   #if QUALITY >= 1
-  float rs = 0.22 * (1.0 - smoothstep(15.0, 140.0, dist));
+  float rs = (0.057 + 0.13 * uChop) * (1.0 - smoothstep(45.0, 185.0, dist));
   if (rs > 0.001) {
-    vec2 q = p * 0.45 + vec2(uTime * 0.06, uTime * 0.11);
+    vec2 q = p * vec2(0.78, 1.36) - vec2(0.48, 0.77) * uWindTime;
+    q.y -= thin * tide.r * 6.0;
     float e = 0.12;
     float h0 = fbm3(q);
     n.x -= (fbm3(q + vec2(e, 0.0)) - h0) / e * rs;
     n.z -= (fbm3(q + vec2(0.0, e)) - h0) / e * rs;
   }
-  #endif
-  // 雨点打在海面上的细碎波纹（每秒换 8 次图案，像雨点不停落下）
-  if (uRain > 0.01) {
-    vec2 rq = p * 4.0 + floor(uTime * 8.0) * 1.7;
-    float r0 = vnoise(rq), rx = vnoise(rq + vec2(0.25, 0.0)), rz = vnoise(rq + vec2(0.0, 0.25));
-    float rf = uRain * 1.4 * (1.0 - smoothstep(10.0, 90.0, dist));
-    n.x -= (rx - r0) * rf;
-    n.z -= (rz - r0) * rf;
+  // 每个雨点有独立的落点和不断扩大的环纹。
+  if (uRain > 0.01 && dist < 72.0) {
+    vec2 grid = p * 2.1;
+    float t = uTime * 2.8 + hash12(floor(grid));
+    vec2 cell = floor(grid) + floor(t) * 5.0;
+    vec2 delta = fract(grid) - 0.3 - 0.4 * vec2(hash12(cell), hash12(cell + 9.3));
+    float age = fract(t), r = length(delta);
+    float ring = (r - 0.34 * age) * 25.0;
+    n.xz += delta * exp(-ring * ring) * (1.0 - age) * uRain * (1.0 - smoothstep(28.0, 72.0, dist));
   }
+  #endif
   vec3 N = normalize(n);
 
   vec3 V = normalize(cameraPosition - vWorld);
@@ -628,10 +831,29 @@ void main(){
   }
   #endif
 
-  vec3 body = mix(uShallow, uDeep, smoothstep(0.0, 5.0, depth));
+  // 珊瑚礁在浅滩铺出深浅相间的青绿色水道，静止的海床和流动的水纹分开采样。
+  float reef = 0.0;
+  #if QUALITY >= 1
+    if (dist < 155.0) {
+      reef = smoothstep(0.38, 0.72, fbm3(p * vec2(0.072, 0.13) + vnoise(p * 0.19)));
+      reef *= (1.0 - smoothstep(89.0, 155.0, dist)) * smoothstep(0.38, 1.3, depth);
+    }
+  #endif
+  float blue = smoothstep(0.6, 5.6, depth + reef * 1.85);
+  vec3 body = mix(uShallow, uDeep, blue);
+  body *= 1.0 - 0.32 * reef;
+  float lagoon = (1.0 - smoothstep(2.0, 5.0, depth)) * uSunI * smoothstep(0.01, 0.32, uSunDir.y);
+  fres *= 1.0 - 0.62 * lagoon;
+  #if QUALITY >= 1
+    if (lagoon > 0.01) {
+      float lines = abs(fbm3(p * 0.84 + n.xz * 1.8 + uTime * 0.2) - 0.44);
+      float caustic = (1.0 - smoothstep(0.0, 0.10, lines)) * (1.0 - smoothstep(15.0, 72.0, dist));
+      body += vec3(0.09, 0.21, 0.14) * caustic * lagoon;
+    }
+  #endif
   float sss = pow(clamp(dot(-V, uSunDir) * 0.5 + 0.5, 0.0, 1.0), 4.0) * clamp(vCrest * 0.5 + 0.5, 0.0, 1.0);
   body += uSunColor * vec3(0.05, 0.35, 0.3) * sss * uSunI * 0.6;
-  vec3 col = mix(body, refl, fres);
+  vec3 col = mix(body, refl, fres * (1.0 - 0.23 * uChop));
 
   // 太阳/月亮在海面上的光路：远处高光变宽，形成拉长的光带
   float specN = mix(900.0, 60.0, smoothstep(30.0, 600.0, dist));
@@ -641,49 +863,103 @@ void main(){
   float md = max(dot(R, uMoonDir), 0.0);
   col += vec3(0.8, 0.85, 1.0) * uMoonI * pow(md, specN * 0.7) * specN * 0.006;
 
-  // 浪花泡沫
+  // 浪头卷起的白沫随水向岸边走，回流在后方扯出不规则的网孔和细丝。
+  vec2 foamUV = p - vec2(0.23 * uWindTime, 1.16 * uSeaTime);
+  // 冲流的往复位移让泡沫随水进退，退潮时向海侧拉成长条。
+  foamUV.y -= thin * 9.6 * tide.r;
+  foamUV.x += 0.24 * ebb * sin(p.x * 2.3 + p.y * 0.5);
   #if QUALITY >= 1
-  float fn = fbm3(p * 0.55 + vec2(0.0, uTime * 0.18));
+  float fn = fbm3(foamUV * vec2(0.66, 1.04) + 1.4 * n.xz);
   #else
-  float fn = vnoise(p * 0.55 + vec2(0.0, uTime * 0.18)) * 0.88;
+  float fn = vnoise(foamUV * 0.75) * 0.9;
   #endif
-  float fn2 = vnoise(p * 2.5 - uTime * 0.3);
-  float speck = smoothstep(0.3, 0.6, fn2 * 0.5 + fn * 0.5 + 0.25);
-  float edgeFoam = 1.0 - smoothstep(0.0, 0.12 + 0.18 * fn, depth);
-  float breakFoam = (br.front * 0.9 + br.trail * smoothstep(0.35, 0.75, fn) * 0.7) * breakerZone(depth0);
-  float surf = (1.0 - smoothstep(0.1, 0.9, depth)) * smoothstep(0.45, 0.8, fn + fn2 * 0.3);
-  float crestFoam = smoothstep(0.45, 0.9, vCrest) * smoothstep(0.5, 0.75, fn) * shoal * (1.0 - smoothstep(80.0, 300.0, dist));
-  float foam = clamp(edgeFoam * 0.85 + (breakFoam + surf * 0.6 + crestFoam * 0.5) * speck, 0.0, 1.0);
-  col = mix(col, uFoamCol, foam);
+  float fn2 = vnoise(foamUV * 3.1 + vec2(uWindTime * 0.31, uSeaTime * 1.5));
+  float flecks = fn * 0.63 + fn2 * 0.37;
+  float lace = smoothstep(0.33, 0.62, flecks);
+  float lip = smoothstep(0.08, 0.81, vFoam.x * (0.54 + flecks) + (flecks - 0.48) * 0.35);
+  float trail = vFoam.y * (0.14 + 0.86 * lace);
+  float edge = 1.0 - smoothstep(0.012, 0.05 + 0.14 * fn + 0.07 * uChop, depth);
+  float wash = (1.0 - smoothstep(0.075, 0.72 + 0.45 * uChop, depth)) * lace;
+  wash *= 1.0 + 0.55 * surge - 0.41 * ebb;
+  #if QUALITY >= 1
+    if (depth < 1.2) {
+      float holes = fbm3(foamUV * 4.8 + 2.0 * vec2(fn2, fn));
+      float strands = smoothstep(0.28, 0.55, holes);
+      edge *= mix(1.0, strands, smoothstep(0.02, 0.12, depth));
+      wash *= strands;
+    }
+  #endif
+  float caps = smoothstep(0.27, 0.52, vCrest + (flecks - 0.43) * 0.32)
+             * (1.0 - smoothstep(120.0, 360.0, dist));
+  float foam = max(lip, trail * 0.84) + edge * (0.72 + fn2 * 0.28 - 0.38 * ebb) + wash * (0.4 + 0.38 * uChop);
+  foam = max(foam, caps * (0.56 + 0.44 * lace));
+  foam = max(foam, smoothstep(0.14, 0.48, washCrest(p)) * (0.5 + 0.5 * fn2));
+  foam = max(foam, vWake * (0.32 + 0.64 * lace));
+  foam = clamp(foam, 0.0, 1.0);
+  // 透光的浪唇和偏暗的迎岸面勾勒浪形。
+  col *= 1.0 - 0.31 * smoothstep(0.08, 0.74, vWaveNormal.z);
+  col += uShallow * vFoam.y * 0.31;
+  col = mix(col, uFoamCol * (0.71 + 0.37 * fn2 + 0.15 * lip), foam);
 
   // 雾：与该方向的地平线天空颜色融合
   vec3 fogCol = skyBase(normalize(vec3(-V.x, 0.0, -V.z)));
-  col = mix(col, fogCol, 1.0 - exp(-dist * 0.0018 * (1.0 + 4.0 * uFog)));
+  col = mix(col, fogCol, 1.0 - exp(-dist * 0.0012 * (1.0 + 6.0 * uFog)));
 
-  float alpha = mix(0.35, 1.0, smoothstep(0.0, 1.4, depth));
+  float alpha = mix(0.32, 1.0, smoothstep(0.0, 0.92, depth));
   alpha = max(alpha, foam) * smoothstep(-0.02, 0.03, depth);
   gl_FragColor = vec4(col, alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
 
-{
-  // 非均匀网格：中心密、远处疏
-  const N = 400, EXT = 1500, POW = 2.4;
-  const geo = new THREE.PlaneGeometry(2, 2, N, N);
+function waterGeometry(columns, rows) {
+  // 把网格留给碎浪带，陆侧只覆盖最远的冲滩线。
+  const geo = new THREE.PlaneGeometry(2, 2, columns, rows);
   geo.rotateX(-Math.PI / 2);
   const pa = geo.attributes.position;
   for (let i = 0; i < pa.count; i++) {
-    const u = pa.getX(i), v = pa.getZ(i);
-    pa.setXYZ(i, Math.sign(u) * Math.pow(Math.abs(u), POW) * EXT, 0, Math.sign(v) * Math.pow(Math.abs(v), POW) * EXT + 5);
+    const u = pa.getX(i), v = (1 - pa.getZ(i)) * 0.5;
+    pa.setXYZ(i, 88 * u + 70 * u ** 5 + 1342 * u ** 17, 0, 17 - 83 * v - 74 * v ** 4 - 1360 * v ** 16);
   }
-  const water = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-    uniforms: U, vertexShader: COMMON + WATER_VS, fragmentShader: COMMON + WATER_FS, transparent: true,
-  }));
-  qualityMats.push(water.material);
-  water.frustumCulled = false;
-  scene.add(water);
+  return geo;
 }
+const water = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({
+  uniforms: U, vertexShader: COMMON + WATER_VS, fragmentShader: COMMON + WATER_FS, transparent: true,
+}));
+qualityMats.push(water.material);
+water.frustumCulled = false;
+scene.add(water);
+
+// 与海面共享顶点位移和破碎判定，避免粒子悬在两道浪之间。
+const spindrift = (() => {
+  const rnd = mulberry32(361);
+  const pos = [];
+  for (let i = 0; i < 16500; i++) pos.push((rnd() - 0.5) * 144, rnd(), 2 - rnd() * 50);
+  for (const r of reefs) {
+    for (let i = 0; i < 420; i++) {
+      const angle = Math.PI * rnd(), d = r.z * (0.62 + 0.62 * rnd());
+      pos.push(r.x + Math.cos(angle) * d, rnd(), r.y - Math.sin(angle) * d - 0.65);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const spray = new THREE.Points(geo, new THREE.ShaderMaterial({
+    uniforms: U, defines: { SEA_SPRAY: 1 }, transparent: true, depthWrite: false,
+    vertexShader: COMMON + WATER_VS,
+    fragmentShader: /* glsl */`
+      varying float vMist;
+      uniform vec3 uFoamCol;
+      void main(){
+        float falloff = 1.0 - smoothstep(0.0, 0.5, distance(gl_PointCoord, vec2(0.5)));
+        gl_FragColor = vec4(uFoamCol, falloff * vMist * 0.72);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  }));
+  spray.renderOrder = 1;
+  scene.add(spray);
+  return spray;
+})();
 
 // ---------- 沙滩 ----------
 const SAND = { SX: 400, SZ: 250, X0: -250, Z0: -110, W: 500, D: 200 };
@@ -705,8 +981,8 @@ function sandMeshHeight(x, z) {
   geo.translate(0, 0, SAND.Z0 + SAND.D / 2);
   const pa = geo.attributes.position;
   const colors = [];
-  const dry = new THREE.Color('#ecd6a6'), dry2 = new THREE.Color('#d6bb86'), gold = new THREE.Color('#dfbf86'),
-        pale = new THREE.Color('#f4e6c4'), under = new THREE.Color('#8a7450'), deep = new THREE.Color('#4d4a3c');
+  const dry = new THREE.Color('#ffdea2'), dry2 = new THREE.Color('#e2ac6d'), gold = new THREE.Color('#edbd80'),
+        pale = new THREE.Color('#fff3cf'), under = new THREE.Color('#b29761'), deep = new THREE.Color('#4d4a3c');
   const c = new THREE.Color();
   for (let i = 0; i < pa.count; i++) {
     const x = pa.getX(i), z = pa.getZ(i);
@@ -734,16 +1010,29 @@ function sandMeshHeight(x, z) {
       .replace('#include <common>', '#include <common>\nvarying vec3 vSandWorld;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvSandWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vSandWorld;\n' + COMMON)
+      .replace('#include <common>', /* glsl */`#include <common>
+        varying vec3 vSandWorld;
+        uniform vec4 uGullContact, uTurtleContact;
+        // 脚下和腹甲下的环境遮蔽随高度减弱，直接画在起伏的沙面上。
+        float contactShade(vec2 p, vec4 pose, vec2 radius) {
+          if (pose.z < 0.001) return 0.0;
+          float c = cos(pose.w), s = sin(pose.w);
+          vec2 d = mat2(c, s, -s, c) * (p - pose.xy) / radius;
+          return pose.z * max(0.0, 1.0 - dot(d, d));
+        }
+        ` + COMMON)
       .replace('#include <color_fragment>', /* glsl */`#include <color_fragment>
         vec2 sandP = vSandWorld.xz;
         float sandCamD = length(vSandWorld - cameraPosition);
-        // 浪最多冲到 0.3 左右，更高的沙子不用算水位
-        float sandSwash = vSandWorld.y < 0.7 ? swashLevel(sandP) : 0.0;
-        float wetStatic = 1.0 - smoothstep(0.24, 0.45, vSandWorld.y);
-        float wetNow = 1.0 - smoothstep(sandSwash + 0.02, sandSwash + 0.14, vSandWorld.y);
-        float sandWet = max(max(wetStatic * 0.75, wetNow), uWetness * 0.8);   // 下雨后整片沙滩被淋湿
-        diffuseColor.rgb *= mix(1.0, 0.6, sandWet);
+        vec4 tide = shoreState(sandP.x);
+        float sandSwash = tide.r + washCrest(sandP);
+        float wetStatic = 1.0 - smoothstep(-0.02, 0.12, vSandWorld.y - tide.a);
+        float wetNow = 1.0 - smoothstep(0.01, 0.075, vSandWorld.y - sandSwash);
+        float film = 1.0 - smoothstep(-0.055, 0.04, vSandWorld.y - max(tide.g, sandSwash));
+        float sandWet = max(max(wetStatic * 0.82, wetNow), uWetness * 0.8);
+        diffuseColor.rgb *= mix(1.0, 0.48, sandWet);
+        diffuseColor.rgb *= 1.0 - max(contactShade(sandP, uGullContact, vec2(0.61, 0.87)),
+                                      contactShade(sandP, uTurtleContact, vec2(0.89, 1.15)));
         #if QUALITY >= 1
         if (sandCamD < 40.0) {
           float grain = vnoise(sandP * 9.0) * 0.5 + vnoise(sandP * 23.0 + 4.0) * 0.5;
@@ -751,7 +1040,7 @@ function sandMeshHeight(x, z) {
         }
         #endif`)
       .replace('#include <roughnessmap_fragment>', /* glsl */`#include <roughnessmap_fragment>
-        roughnessFactor = mix(roughnessFactor, 0.3, clamp(wetNow * 0.9 + wetStatic * 0.25 + uWetness * 0.6, 0.0, 1.0));`)
+        roughnessFactor = mix(roughnessFactor, 0.22, clamp(film * 0.84 + wetStatic * 0.23 + uWetness * 0.55, 0.0, 1.0));`)
       .replace('#include <normal_fragment_maps>', /* glsl */`#include <normal_fragment_maps>
         #if QUALITY >= 1
         {
@@ -768,7 +1057,19 @@ function sandMeshHeight(x, z) {
             normal = normalize(normal + (viewMatrix * vec4(-g.x * rf, 0.0, -g.y * rf, 0.0)).xyz);
           }
         }
-        #endif`);
+        #endif`)
+      .replace('#include <opaque_fragment>', /* glsl */`
+        // 回流留下的薄水膜短时映出天空和日光，渗入沙层后只剩暗色湿痕。
+        if (film > 0.001 && vSandWorld.y > -0.12) {
+          vec3 V = normalize(cameraPosition - vSandWorld);
+          vec3 N = inverseTransformDirection(normal, viewMatrix);
+          vec3 R = reflect(-V, N);
+          float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 4.0);
+          float streak = pow(max(dot(R, uSunDir), 0.0), 240.0);
+          vec3 glow = skyBase(R) + uSunColor * streak * 1.45 * uSunI;
+          outgoingLight = mix(outgoingLight, glow, film * (0.055 + 0.54 * fres));
+        }
+        #include <opaque_fragment>`);
   };
   qualityMats.push(mat);
   const sand = new THREE.Mesh(geo, mat);
@@ -778,16 +1079,21 @@ function sandMeshHeight(x, z) {
 
 // ---------- 椰林 ----------
 const trunkMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
-const frondMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide });
+const frondMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, side: THREE.DoubleSide });
 // 每棵树的叶子合并成一个网格，随风抖动放到顶点着色器里：离树冠中心越远摆得越大，每棵树相位不同
 frondMat.onBeforeCompile = sh => {
   sh.uniforms.uTime = U.uTime;
   sh.uniforms.uWind = U.uWind;
+  sh.uniforms.uSunI = U.uSunI;
+  // 逆光下的叶肉透光，天黑和下雨时跟着直射光减弱。
+  sh.fragmentShader = 'uniform float uSunI;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `
+    #include <emissivemap_fragment>
+    totalEmissiveRadiance += diffuseColor.rgb * vec3(0.78,0.69,0.35) * uSunI * (1.0 - 0.45 * abs(normal.z));`);
   sh.vertexShader = 'uniform float uTime, uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', /* glsl */`#include <begin_vertex>
     float fr = length(position.xz);
     float fa = atan(position.z, position.x);
     vec3 wo = modelMatrix[3].xyz;
-    float fph = uTime * (1.2 + 0.5 * uWind) + fa * 2.0 + wo.x * 0.37 + wo.z * 0.23;
+    float fph = uTime * 1.7 + fa * 2.0 + wo.x * 0.37 + wo.z * 0.23;
     transformed.y += sin(fph) * 0.012 * uWind * fr * fr;
     transformed.xz += vec2(cos(fa), sin(fa)) * sin(fph * 0.8 + 1.3) * 0.03 * uWind * fr;`);
 };
@@ -805,27 +1111,35 @@ function coloredSphere(r, hex, x, y, z) {
 
 function makeFrondGeometry(L, rand, cBase, cTip) {
   const pos = [], col = [];
-  const spine = (s, out) => out.set(L * s, L * (0.30 * s - 0.62 * s * s), 0);
-  const a = new THREE.Vector3(), b = new THREE.Vector3(), t = new THREE.Vector3();
-  const M = 30;
-  const push = (v, cc) => { pos.push(v.x, v.y, v.z); col.push(cc.r, cc.g, cc.b); };
+  const curl = 0.73 + rand() * 0.23, twist = (rand() - 0.5) * 0.26;
+  const spine = s => new THREE.Vector3(L * s, L * (0.52 * s - curl * s * s), L * twist * s * s);
+  const push = (v, c) => { pos.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b); };
+  const rib = cBase.clone().lerp(cTip, 0.43), M = 27;
   for (let i = 0; i < M; i++) {
-    const s0 = 0.04 + 0.96 * i / M, s1 = s0 + 0.96 / M;
-    spine(s0, a); spine(s1, b);
-    // 中脉
-    const rw = 0.05 * (1 - s0) + 0.015;
-    const a1 = a.clone().setZ(rw), a2 = a.clone().setZ(-rw), b1 = b.clone().setZ(rw * 0.8), b2 = b.clone().setZ(-rw * 0.8);
-    push(a1, cBase); push(b1, cBase); push(a2, cBase);
-    push(a2, cBase); push(b1, cBase); push(b2, cBase);
-    // 两侧小叶
+    const s = i / M, a = spine(s), b = spine(s + 1 / M);
+    const rw = L * (0.012 * (1 - s) + 0.002);
+    const a1 = a.clone().setZ(a.z + rw), a2 = a.clone().setZ(a.z - rw);
+    const b1 = b.clone().setZ(b.z + rw), b2 = b.clone().setZ(b.z - rw);
+    push(a1, rib); push(b1, rib); push(a2, rib);
+    push(a2, rib); push(b1, rib); push(b2, rib);
+    if (i < 2) continue;
+
+    // 小叶沿中脉两侧先舒展再下垂，参差的叶尖和断叶露出天空。
     for (const side of [-1, 1]) {
-      const w = (1.35 * Math.pow(Math.sin(Math.PI * Math.min(s0 * 1.15, 1)), 0.6) * (1 - 0.35 * s0) + 0.12)
-              * (0.85 + rand() * 0.3) * L / 5;
-      spine(Math.min(1, s0 + 0.10), t);
-      t.y -= 0.45 * w * (0.6 + s0);
-      t.z += side * w;
-      const tipC = cTip.clone().lerp(cBase, rand() * 0.3);
-      push(a, cBase); push(b, cBase); push(t, tipC);
+      if (rand() < 0.038) continue;
+      const w = L * (0.2 * Math.pow(Math.sin(Math.PI * s), 0.68) + 0.01) * (0.78 + rand() * 0.33);
+      const reach = (1.05 + rand() * 0.42) * w;
+      const tip = spine(Math.min(1.07, s + reach / L * 0.73));
+      tip.y -= w * (0.48 + 0.52 * s + rand() * 0.18);
+      tip.z += side * w;
+      const mid = a.clone().lerp(tip, 0.56);
+      mid.y += 0.18 * w;
+      const edge = mid.clone().addScaledVector(b.clone().sub(a), 0.84);
+      const m = cBase.clone().lerp(cTip, 0.25 + rand() * 0.29);
+      const end = cTip.clone().lerp(cBase, rand() * 0.38);
+      push(a, cBase); push(b, cBase); push(mid, m);
+      push(mid, m); push(b, cBase); push(edge, m);
+      push(mid, m); push(edge, m); push(tip, end);
     }
   }
   const g = new THREE.BufferGeometry();
@@ -835,37 +1149,38 @@ function makeFrondGeometry(L, rand, cBase, cTip) {
   return g;
 }
 
-function createPalm({ x, z, height, lean, leanDir, seed }) {
+function createPalm({ x, z, height, lean, leanDir, seed, bend = 0, spread = 1 }) {
   const rand = mulberry32(seed);
   const palm = new THREE.Group();
   palm.position.set(x, sandMeshHeight(x, z) - 0.3, z);
   const ld = new THREE.Vector2(leanDir[0], leanDir[1]).normalize();
 
-  // 树干：朝海倾斜，越往上越回直，顶端略往陆地弯回；逐圈调整半径做出环节
+  // 风塑的弧形树干：基部顺坡探出，接近树冠时回直，部分树干向侧面反弯。
   const pts = [];
-  for (let i = 0; i <= 8; i++) {
-    const t = i / 8;
-    const off = lean * height * (1.3 * t - 0.55 * t * t);
-    const wob = Math.sin(t * 3.0 + seed) * 0.25 * t;
-    pts.push(new THREE.Vector3(ld.x * off + wob * ld.y, t * height, ld.y * off - wob * ld.x));
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12;
+    const off = lean * height * t * (1.84 - 0.84 * t);
+    const wob = Math.sin(t * 4.0 + seed) * 0.35 * t;
+    pts.push(new THREE.Vector3(ld.x * off + wob * ld.y + bend * Math.sin(t * Math.PI), t * height, ld.y * off - wob * ld.x));
   }
   const curve = new THREE.CatmullRomCurve3(pts);
-  const TS = 80, RS = 10;
+  const TS = 108, RS = 11;
   const tg = new THREE.TubeGeometry(curve, TS, 1, RS, false);
   const pa = tg.attributes.position;
   const colors = [];
-  const barkA = new THREE.Color('#7d5d3e'), barkB = new THREE.Color('#463222'), cc = new THREE.Color();
+  const barkA = new THREE.Color('#bc9266'), barkB = new THREE.Color('#63432e'), cc = new THREE.Color();
   const ctr = new THREE.Vector3(), v = new THREE.Vector3();
   for (let i = 0; i <= TS; i++) {
     const t = i / TS;
     curve.getPointAt(t, ctr);
-    const ring = Math.pow((t * 26) % 1, 2.0);
-    const r = (0.36 - 0.16 * t) * (1 + 0.1 * ring) + 0.25 * Math.exp(-t * 25);
+    const ring = (i % 3) / 2;
+    const r = (0.305 - 0.16 * t + 0.04 * smoothstep(0.89, 1, t)) * (1 + 0.08 * ring) + 0.24 * Math.exp(-t * 28);
     for (let j = 0; j <= RS; j++) {
       const idx = i * (RS + 1) + j;
       v.fromBufferAttribute(pa, idx).sub(ctr).multiplyScalar(r).add(ctr);
       pa.setXYZ(idx, v.x, v.y, v.z);
-      cc.copy(barkA).lerp(barkB, ring * 0.8 + rand() * 0.1);
+      cc.copy(barkA).lerp(barkB, ring * ring * 0.62 + rand() * 0.27);
+      cc.multiplyScalar(0.68 + 0.38 * smoothstep(0.02, 0.35, t));
       colors.push(cc.r, cc.g, cc.b);
     }
   }
@@ -882,27 +1197,30 @@ function createPalm({ x, z, height, lean, leanDir, seed }) {
   crowns.push({ crown, seed });
 
   // 树冠中心和挂着的一串椰子（合并成一个网格）
-  const bits = [coloredSphere(0.32, '#4b5a2a', 0, 0, 0)];
-  const nuts = 2 + Math.floor(rand() * 5);
+  const bits = [coloredSphere(0.39, '#6e8130', 0, 0, 0)];
+  const nuts = 5 + Math.floor(rand() * 5);
   for (let i = 0; i < nuts; i++) {
     const a = i / nuts * Math.PI * 2 + rand();
-    bits.push(coloredSphere(0.2, rand() < 0.3 ? '#6f7a2e' : '#5a4a22', Math.cos(a) * 0.3, -0.35 - rand() * 0.15, Math.sin(a) * 0.3));
+    bits.push(coloredSphere(0.2 + rand() * 0.06, rand() < 0.42 ? '#9eae35' : '#d49734', Math.cos(a) * 0.36, -0.28 - rand() * 0.38, Math.sin(a) * 0.36));
   }
   const bitsMesh = new THREE.Mesh(mergeGeometries(bits), crownBitsMat);
   bitsMesh.castShadow = true;
   crown.add(bitsMesh);
 
   // 叶片：新叶翘起、老叶下垂，合并成一个网格
-  const count = 11 + Math.floor(rand() * 5);
-  const green = new THREE.Color('#2f5d1f'), greenTip = new THREE.Color('#79a53c');
-  const dryC = new THREE.Color('#7a6a32'), dryTip = new THREE.Color('#b59b52');
+  const count = 16 + Math.floor(rand() * 4);
+  const green = new THREE.Color('#105339'), greenTip = new THREE.Color('#87bd3d');
+  const lime = new THREE.Color('#4b912b'), limeTip = new THREE.Color('#d8e762');
+  const dryC = new THREE.Color('#77612f'), dryTip = new THREE.Color('#cca950');
   const geos = [], ry = new THREE.Matrix4(), rz = new THREE.Matrix4();
   for (let i = 0; i < count; i++) {
-    const old = rand() < 0.2;
-    const L = (3.8 + rand() * 1.4) * (height / 9);
-    const g = makeFrondGeometry(L, rand, old ? dryC : green, old ? dryTip : greenTip);
-    const pitch = old ? -0.9 - rand() * 0.4 : 0.1 + rand() * 0.6;
-    g.applyMatrix4(ry.makeRotationY(i / count * Math.PI * 2 + rand() * 0.3).multiply(rz.makeRotationZ(pitch)));
+    const age = i / (count - 1), old = age > 0.92 && rand() < 0.6;
+    const L = (3.8 + 1.3 * Math.sin(Math.PI * age) + rand() * 0.85) * spread * Math.sqrt(height / 10);
+    const hue = (1 - age) * 0.7 + rand() * 0.23;
+    const g = makeFrondGeometry(L, rand, old ? dryC : green.clone().lerp(lime, hue),
+      old ? dryTip : greenTip.clone().lerp(limeTip, hue));
+    const pitch = 0.93 - 1.55 * age + (rand() - 0.5) * 0.23;
+    g.applyMatrix4(ry.makeRotationY(i * 2.4 + seed + rand() * 0.3).multiply(rz.makeRotationZ(pitch)));
     geos.push(g);
   }
   const frondMesh = new THREE.Mesh(mergeGeometries(geos), frondMat);
@@ -911,29 +1229,27 @@ function createPalm({ x, z, height, lean, leanDir, seed }) {
   scene.add(palm);
 }
 
-// 椰林长在后滨：高潮线以上、靠近植被线的地方排成一条带。
-// 间距不固定：多数隔 5~12，偶尔两三棵挤在一起，偶尔空出一大段；
-// 前排靠海、朝海斜得厉害，后排稀疏、更直；镜头正前方留个口子看海。
-const PALMS = [];
+// 镜头前的三棵主树：左侧高弓，右侧高低双株。远处的林带成簇生长，留出几处沙丘。
+const PALMS = [
+  { x: -13.85, z: 23.6, height: 11.55, lean: 0.42, leanDir: [1.55, -1], bend: 1.52, spread: 1.06, seed: 27 },
+  { x: 13.9, z: 20.4, height: 8.25, lean: 0.53, leanDir: [-1.4, -1], bend: -1.3, spread: 0.92, seed: 43 },
+  { x: 12.7, z: 26.1, height: 13.25, lean: 0.29, leanDir: [0.22, -1], bend: -1.22, spread: 1.03, seed: 9 },
+];
 {
   const rnd = mulberry32(20261020);
-  const add = (x, d, front) => PALMS.push({
-    x, z: shoreZ(x) + d,
-    height: (front ? 7.5 : 8.5) + rnd() * 5,
-    lean: front ? 0.16 + rnd() * 0.24 : 0.04 + rnd() * 0.1,
-    leanDir: [(rnd() - 0.5) * 0.9, -1],
-    seed: 1 + Math.floor(rnd() * 1e6),
-  });
-  for (let x = -165; x < 165;) {
-    const r = rnd();
-    x += r < 0.2 ? 1.6 + rnd() * 1.8 : r < 0.85 ? 5 + rnd() * 7 : 13 + rnd() * 9;
-    if (Math.abs(x) < 3.5) continue;
-    add(x, 18 + rnd() * 4.5 + (rnd() < 0.2 ? rnd() * 4 : 0), true);
-  }
-  for (let x = -165; x < 165;) {
-    x += 8 + rnd() * 16;
-    if (Math.abs(x) < 16) continue;      // 第二排只放两侧，免得挡住镜头
-    add(x, 27 + rnd() * 8, false);
+  for (const side of [-1, 1]) {
+    for (let x = 25; x < 165; x += 12 + rnd() * 13) {
+      const n = 1 + Math.floor(rnd() * 3);
+      const d = 18 + rnd() * 9;
+      for (let i = 0; i < n; i++) {
+        const px = side * (x + 3.6 * i);
+        PALMS.push({
+          x: px, z: shoreZ(px) + d + i * (1.5 + rnd() * 4), height: 7 + rnd() * 6.5,
+          lean: 0.15 + rnd() * 0.4, leanDir: [rnd() * 2.5 - 1.25, -1],
+          bend: rnd() * 2.4 - 1.2, seed: 1 + Math.floor(rnd() * 1e6),
+        });
+      }
+    }
   }
 }
 PALMS.forEach(createPalm);
@@ -941,21 +1257,92 @@ const nearPalm = (x, z, r) => PALMS.some(p => (p.x - x) ** 2 + (p.z - z) ** 2 < 
 
 // ---------- 礁石 ----------
 {
-  const rockMat = new THREE.MeshStandardMaterial({ color: '#6b665e', roughness: 0.9, flatShading: true });
+  const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.58, flatShading: true });
+  const stone = new THREE.Color('#706e68'), mineral = new THREE.Color('#c1b8a0'), tint = new THREE.Color();
   const rr = mulberry32(42);
-  [[24, 1.5, 1.6], [27, 3.5, 1.0], [21.5, 4.5, 0.7], [-30, 6, 1.2]].forEach(([x, zOff, s]) => {
-    const g = new THREE.IcosahedronGeometry(1, 1);
-    const pa = g.attributes.position;
-    for (let i = 0; i < pa.count; i++) pa.setXYZ(i, pa.getX(i) * (0.8 + rr() * 0.4), pa.getY(i) * (0.55 + rr() * 0.3), pa.getZ(i) * (0.8 + rr() * 0.4));
+  const rocks = [[24, 1.5, 1.6], [27, 3.5, 1.0], [21.5, 4.5, 0.7], [-30, 6, 1.2]];
+  for (const { x, y: z, z: r } of reefs) {
+    rocks.push([x, z - shoreZ(x), r], [x - 0.89 * r, z - shoreZ(x - 0.89 * r) + 0.55, r * 0.63]);
+  }
+  const shapes = rocks.map(([x, zOff, s], index) => {
+    const g = new THREE.IcosahedronGeometry(1, zOff < 0 ? 4 : 2);
+    const pa = g.attributes.position, colors = [];
+    // 非索引三角面上共用坐标的顶点要得到相同的扰动，避免岩石裂开。
+    for (let i = 0; i < pa.count; i++) {
+      const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
+      const grain = noise2(x * 8 + index, z * 9 + y);
+      const rough = 0.78 + 0.38 * noise2((x + y) * 2.7 + index, z * 3.1) + 0.12 * grain;
+      const h = (y * 0.68 + x * 0.105) * rough;
+      pa.setXYZ(i, x * rough, h, z * rough);
+      // 上缘有风化的浅色矿纹，常年浸水的下半部更深。
+      const vein = Math.pow(0.5 + 0.5 * Math.sin(h * 30 + x * 5 + grain * 3), 5);
+      tint.copy(stone).lerp(mineral, grain * 0.52 + vein * 0.42);
+      tint.multiplyScalar(0.48 + 0.68 * smoothstep(0.2, 0.64, h));
+      colors.push(tint.r, tint.g, tint.b);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     g.computeVertexNormals();
-    const rock = new THREE.Mesh(g, rockMat);
     const z = shoreZ(x) + zOff;
-    rock.position.set(x, sandMeshHeight(x, z) - 0.15 * s, z);
-    rock.scale.setScalar(s);
-    rock.rotation.y = rr() * 6;
-    rock.castShadow = rock.receiveShadow = true;
-    scene.add(rock);
+    g.scale(s, zOff < 0 ? 1.31 * s : s, s);
+    g.rotateY(rr() * 6);
+    return g.translate(x, sandMeshHeight(x, z) + (zOff < 0 ? 0.09 : -0.15) * s, z);
   });
+  const rock = new THREE.Mesh(mergeGeometries(shapes), rockMat);
+  rock.castShadow = rock.receiveShadow = true;
+  scene.add(rock);
+}
+
+// 远处的岛礁。山脊被风蚀成高低不同的峰，缓坡长林，陡壁露出岩层。
+{
+  const rock = new THREE.Color('#655e50'), beach = new THREE.Color('#ffe4ac');
+  const shade = new THREE.Color('#103e37'), green = new THREE.Color('#4a8839');
+  const color = new THREE.Color(), terrain = [], copses = [];
+  const rnd = mulberry32(67);
+  function island(cx, cz, radius, height, peaks) {
+    const geo = new THREE.PlaneGeometry(radius * 2.5, radius * 1.5, 100, 48);
+    geo.rotateX(-Math.PI / 2);
+    const a = geo.attributes.position;
+    for (let i = 0; i < a.count; i++) {
+      const x = a.getX(i), z = a.getZ(i);
+      const u = x / radius, v = z / (radius * 0.6);
+      const n = fbm2((x + cx) * 0.11, z * 0.12);
+      const outcrop = noise2(x * 0.42, z * 0.26);
+      const edge = 1 - Math.hypot(u, v) + 0.38 * (n - 0.5);
+      let ridge = 0;
+      for (const [px, pz, w, h] of peaks) {
+        const d = Math.hypot((u - px) / w, (v - pz) * 1.7);
+        ridge = Math.max(ridge, h * smoothstep(1, 0, d + (n - 0.5) * 0.36));
+      }
+      const y = height * (ridge * (0.53 + n * 0.85 + 0.14 * outcrop) + (0.07 + 0.16 * outcrop) * edge) * smoothstep(0, 0.34, edge)
+        + 1.1 * smoothstep(-0.04, 0.12, edge) - Math.max(0, -edge) * 24;
+      a.setXYZ(i, cx + x, y, cz + z);
+    }
+    geo.computeVertexNormals();
+    const col = [], normal = geo.attributes.normal;
+    for (let i = 0; i < a.count; i++) {
+      const x = a.getX(i), z = a.getZ(i), y = a.getY(i);
+      const moss = noise2(x * 0.47, z * 0.43);
+      color.copy(shade).lerp(green, moss).lerp(rock, 1 - smoothstep(0.35, 0.64, normal.getY(i)));
+      color.lerp(beach, 1 - smoothstep(0.7, 1.7, y + moss * 0.5));
+      col.push(color.r, color.g, color.b);
+      if (y > 1.1 && normal.getY(i) > 0.63 && rnd() < 0.33) copses.push({ x, y, z, moss });
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    terrain.push(geo);
+  }
+  island(-80, -100, 39, 15, [[-0.49, 0, 0.43, 0.48], [-0.15, -0.2, 0.51, 1], [0.32, 0.12, 0.42, 0.58]]);
+  island(102, -143, 58, 31, [[-0.61, 0.08, 0.39, 0.46], [-0.29, -0.18, 0.41, 0.78], [0.17, 0, 0.55, 1], [0.52, -0.04, 0.41, 0.62]]);
+  island(73, -84, 24, 9, [[-0.25, 0.12, 0.59, 0.84], [0.34, -0.13, 0.48, 0.55]]);
+  const islands = new THREE.Mesh(mergeGeometries(terrain), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+  scene.add(islands);
+  const trees = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial(), copses.length);
+  const m = new THREE.Matrix4();
+  copses.forEach(({ x, y, z, moss }, i) => {
+    const size = 0.34 + rnd() * 0.77;
+    trees.setMatrixAt(i, m.makeScale(size, size * (0.86 + rnd() * 0.52), size).setPosition(x, y - 0.19, z));
+    trees.setColorAt(i, color.copy(shade).lerp(green, 0.25 * moss + 0.75 * rnd()));
+  });
+  scene.add(trees);
 }
 
 // ---------- 沙滩小景：贝壳、海星、卵石、浮木、海草、蟹洞、沙草 ----------
@@ -1227,7 +1614,7 @@ function spiralShellGeometry(r, h, turns, colA, colB) {
     sh.uniforms.uWind = U.uWind;
     sh.vertexShader = 'uniform float uTime, uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', /* glsl */`#include <begin_vertex>
       vec2 gp = vec2(instanceMatrix[3].x, instanceMatrix[3].z);
-      float gs = (sin(uTime * 1.6 * uWind + gp.x * 0.35 + gp.y * 0.21) * 0.5 + sin(uTime * 2.7 + gp.x * 0.9) * 0.2) * uWind + 0.25 * (uWind - 1.0);
+      float gs = (sin(uTime * 1.6 + gp.x * 0.35 + gp.y * 0.21) * 0.5 + sin(uTime * 2.7 + gp.x * 0.9) * 0.2) * uWind + 0.25 * (uWind - 1.0);
       transformed.x += gs * 0.12 * position.y * position.y;
       transformed.z += gs * 0.05 * position.y * position.y;`);
   };
@@ -1239,6 +1626,94 @@ function spiralShellGeometry(r, h, turns, colA, colB) {
     o.scale.setScalar(0.8 + propRand() * 0.9);
     c.setRGB(0.85 + propRand() * 0.3, 0.85 + propRand() * 0.3, 0.8 + propRand() * 0.2);
   });
+}
+
+// 林缘的阔叶和朱槿，按丛布置在画面两角。叶、花共用一个网格。
+{
+  const rnd = mulberry32(573), pos = [], col = [], indices = [], sway = [];
+  const dark = new THREE.Color('#0c3929'), jade = new THREE.Color('#1c8052'), lime = new THREE.Color('#a5cb42');
+  const coral = new THREE.Color('#ff4930'), red = new THREE.Color('#990e25'), gold = new THREE.Color('#ffda52');
+  const vertex = (pt, tint, flex) => {
+    pos.push(pt.x, pt.y, pt.z);
+    col.push(tint.r, tint.g, tint.b);
+    sway.push(flex);
+  };
+  // 每排三个点，中间略折出叶脉。
+  function strip(rows, point) {
+    const start = sway.length;
+    for (let i = 0; i <= rows; i++) {
+      for (let j = -1; j <= 1; j++) point(i / rows, j);
+      if (i === 0) continue;
+      const a = start + 3 * (i - 1);
+      indices.push(a, a + 3, a + 1, a + 1, a + 3, a + 4, a + 1, a + 4, a + 2, a + 2, a + 4, a + 5);
+    }
+  }
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  function flower(center, size, flex) {
+    const normal = new THREE.Vector3((rnd() - 0.5) * 1.3, 0.35 + rnd(), 1).normalize();
+    const right = new THREE.Vector3().crossVectors(yAxis, normal).normalize();
+    const petal = coral.clone().lerp(gold, 0.26 * rnd()).multiplyScalar(1.6);
+    for (let i = 0; i < 5; i++) {
+      const dir = right.clone().applyAxisAngle(normal, i * 1.257);
+      const side = new THREE.Vector3().crossVectors(normal, dir);
+      strip(5, (t, j) => {
+        const point = center.clone().addScaledVector(dir, t * size)
+          .addScaledVector(side, j * size * 0.46 * Math.sin(Math.PI * t) ** 0.55)
+          .addScaledVector(normal, size * (0.29 * t + 0.13 * Math.sin(t * 3) + 0.08 * j));
+        vertex(point, red.clone().lerp(petal, smoothstep(0.13, 0.75, t)), flex);
+      });
+    }
+    strip(3, (t, j) => vertex(center.clone().addScaledVector(normal, size * t * 0.8)
+      .addScaledVector(right, size * 0.075 * j), gold, flex));
+  }
+  function plant(x, z, scale, flowers) {
+    const base = new THREE.Vector3(x, sandMeshHeight(x, z) - 0.07, z);
+    for (let i = 0; i < 15; i++) {
+      const a = i * 2.4 + x + rnd() * 0.36, age = i / 15;
+      const dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+      const side = new THREE.Vector3(-dir.z, 0, dir.x);
+      const length = scale * (0.7 + 0.5 * rnd());
+      const tip = jade.clone().lerp(lime, 0.18 + rnd() * 0.48 - 0.17 * age);
+      const width = length * (0.085 + 0.09 * rnd());
+      strip(9, (t, j) => {
+        const w = width * Math.pow(Math.sin(Math.PI * t), 0.68);
+        const point = base.clone().addScaledVector(dir, length * (0.19 + age) * t)
+          .addScaledVector(side, j * w);
+        point.y += length * (1.44 * t - (0.51 + age * 0.82) * t * t) - Math.abs(j) * w * 0.32;
+        const tint = dark.clone().lerp(tip, t).multiplyScalar(j === 0 ? 1.36 : 0.83);
+        vertex(point, tint, point.y - base.y);
+      });
+    }
+    for (let i = 0; i < flowers; i++) {
+      const a = i * 2.4 + rnd();
+      const h = scale * (0.65 + rnd() * 0.36);
+      const c = base.clone().add(new THREE.Vector3(Math.cos(a) * 0.44 * scale, h, Math.sin(a) * 0.44 * scale));
+      strip(2, (t, j) => vertex(base.clone().lerp(c, t).setX(THREE.MathUtils.lerp(base.x, c.x, t) + j * 0.015), jade, h * t));
+      flower(c, 0.20 + rnd() * 0.12, h);
+    }
+  }
+  for (const [x, z, size, blooms] of [
+    [-13.5, 24.6, 1.35, 2], [-12.3, 25, 0.94, 0], [14, 21, 0.88, 0], [12.2, 26.4, 1.6, 3],
+    [-9.5, 30.1, 2.6, 0], [-8.1, 30.9, 1.48, 4], [-6.8, 31.6, 1.08, 0], [-6.5, 33.4, 1.61, 2],
+    [8.7, 31, 2.1, 3], [7.26, 31.3, 1, 0], [6.4, 33.2, 1.21, 3], [5.54, 33.7, 0.83, 0],
+  ]) plant(x, z, size, blooms);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.setAttribute('flex', new THREE.Float32BufferAttribute(sway, 1));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68, side: THREE.DoubleSide });
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uWind = U.uWind;
+    sh.uniforms.uWindTime = U.uWindTime;
+    sh.vertexShader = 'attribute float flex; uniform float uWind, uWindTime;\n' + sh.vertexShader
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        transformed.x += flex * uWind * (0.036 * sin(uWindTime * 1.9 + position.x + position.z) + 0.025);`);
+  };
+  const plants = new THREE.Mesh(geo, mat);
+  plants.castShadow = plants.receiveShadow = true;
+  scene.add(plants);
 }
 
 // ---------- 小螃蟹与寄居蟹 ----------
@@ -1266,7 +1741,13 @@ function makeLimb(mat, r, len1, len2, knee) {
   part(critterSeg, mat, r * 0.8, len2, r * 0.8, 0, 0, 0, k).rotation.z = -Math.PI / 2;
   return hip;
 }
-const inCrabZone = (x, z) => { const d = z - shoreZ(x); return d > 4.5 && d < 27 && Math.abs(x) < 32 && !nearPalm(x, z, 0.9); };
+const inCrabZone = (x, z) => { const d = z - shoreZ(x); return d > 3.3 && d < 27 && Math.abs(x) < 32 && !nearPalm(x, z, 0.9); };
+// 水舌到来前留一点反应时间，退水时可以重新靠近潮线觅食。
+function waveReaching(c) {
+  if (c.z - shoreZ(c.x) > 11) return false;
+  const rising = Math.max(0, sampleShore(c.x, flow));
+  return sampleShore(c.x) + 0.38 * rising > sandMeshHeight(c.x, c.z) - 0.044;
+}
 function animateLegs(legs, gait, blend, swing, lift) {
   for (const L of legs) {
     const ph = gait + L.i * Math.PI * 0.5 + (L.s > 0 ? 0 : Math.PI);
@@ -1316,7 +1797,7 @@ function createCrab(x, z) {
       legs.push({ hip, spread, base: 0.45, i, s });
     }
   }
-  const scale0 = 1.6 + propRand() * 0.7;
+  const scale0 = 1.35 + propRand() * 0.58;
   root.scale.setScalar(scale0);
   scene.add(root);
   const c = { kind: 'crab', mode: 'normal', sink: 0, modeT: 0, scale0,
@@ -1325,8 +1806,15 @@ function createCrab(x, z) {
   c.update = (dt, t) => {
     if (c.mode !== 'normal') { crabSpecial(c, dt, t); return; }
     c.timer -= dt;
+    if (c.state !== 'retreat' && gullEvent?.crab !== c && waveReaching(c)) {
+      c.state = 'retreat';
+      c.dir = Math.sin(c.heading) > 0 ? -1 : 1;
+      c.speed = 3.2 + 1.3 * W.chop;
+      c.timer = 0.45 + 0.16 * Math.sin(c.seed);
+      c.wave = false;
+    }
     if (c.timer <= 0) {
-      if (c.state === 'walk') {
+      if (c.state === 'walk' || c.state === 'retreat') {
         c.state = 'idle'; c.timer = 0.6 + Math.random() * 3; c.wave = Math.random() < 0.35;
       } else {
         if (Math.random() < 0.3) c.heading += (Math.random() - 0.5) * 2.2;
@@ -1334,13 +1822,19 @@ function createCrab(x, z) {
         c.speed = 0.9 + Math.random() * 1.8; c.timer = 0.4 + Math.random() * 1.6;
       }
     }
-    if (c.state === 'walk') {
+    const running = c.state === 'retreat';
+    if (running) {
+      const heading = -c.dir * Math.PI / 2 + 0.55 * Math.sin(c.seed);
+      c.heading = lerpAngle(c.heading, heading, 1 - Math.exp(-16 * dt));
+    }
+    if (c.state === 'walk' || running) {
       const step = c.dir * c.speed * dt;
       const nx = c.x + Math.cos(c.heading) * step, nz = c.z - Math.sin(c.heading) * step;
-      if (inCrabZone(nx, nz)) { c.x = nx; c.z = nz; } else c.dir *= -1;
-      c.gait += dt * c.speed * 22;
+      if (inCrabZone(nx, nz)) { c.x = nx; c.z = nz; }
+      else if (!running) c.dir *= -1;
+      c.gait += dt * Math.min(48, c.speed * 22);
     }
-    c.blend += ((c.state === 'walk' ? 1 : 0) - c.blend) * Math.min(1, dt * 10);
+    c.blend += ((c.state === 'walk' || running ? 1 : 0) - c.blend) * Math.min(1, dt * 10);
     animateLegs(c.legs, c.gait, c.blend, 0.22, 0.35);
     const raise = c.state === 'idle' && c.wave ? 0.55 + 0.25 * Math.sin(t * 5 + c.seed) : 0.1;
     for (const cl of c.claws) {
@@ -1451,6 +1945,10 @@ function createHermit(x, z) {
               timer: propRand() * 3, speed: 0.3, turn: 0, gait: 0, blend: 0, out: 1 };
   c.update = dt => {
     c.timer -= dt;
+    if (waveReaching(c)) {
+      c.state = 'hide';
+      c.timer = 0.8;
+    }
     if (c.timer <= 0) {
       if (c.state === 'hide') { c.state = 'idle'; c.timer = 1 + Math.random() * 2; }
       else if (c.state === 'walk') {
@@ -1483,8 +1981,50 @@ function createHermit(x, z) {
   critters.push(c);
 }
 
-for (let i = 0; i < 8; i++) createCrab(...beachSpot(5, 25, 26));
-for (let i = 0; i < 6; i++) createHermit(...beachSpot(6, 24, 22));
+for (let i = 0; i < 8; i++) createCrab(...(i < 2 ? beachSpot(3.6, 5.4, 14) : beachSpot(5, 25, 26)));
+for (let i = 0; i < 6; i++) createHermit(...(i === 0 ? beachSpot(3.6, 5, 14) : beachSpot(6, 24, 22)));
+
+// 保留每只蟹的关节层级，绘制时把相同的球体、腿节合批。螺壳有独立的纹理和几何，单独画。
+{
+  const batches = new Map();
+  for (const { root } of critters) {
+    root.updateWorldMatrix(true, true);
+    root.traverse(node => {
+      if (node.geometry !== critterSphere && node.geometry !== critterSeg) return;
+      const key = [node.geometry.id, node.material.roughness, node.castShadow].join('/');
+      if (!batches.has(key)) batches.set(key, []);
+      batches.get(key).push({ node, root, mirrored: node.matrixWorld.determinant() < 0 });
+      node.visible = false; // 只用关节的世界矩阵，避免单独提交网格
+    });
+  }
+  const draws = [];
+  for (const parts of batches.values()) {
+    const { node } = parts[0];
+    const mat = new THREE.MeshStandardMaterial({ roughness: node.material.roughness });
+    const mesh = new THREE.InstancedMesh(node.geometry, mat, parts.length);
+    mesh.castShadow = node.castShadow;
+    mesh.frustumCulled = false;
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(mesh);
+    draws.push({ parts, mesh });
+  }
+  const matrix = new THREE.Matrix4(), flip = new THREE.Vector3(-1, 1, 1);
+  // 此时场景已更新完世界矩阵，包括挂在海鸥喙上的螃蟹。
+  scene.onBeforeRender = () => {
+    for (const { parts, mesh } of draws) {
+      let count = 0;
+      for (const { node, root, mirrored } of parts) {
+        if (!root.visible) continue;
+        matrix.copy(node.matrixWorld);
+        if (mirrored) matrix.scale(flip); // 两种几何均关于 x 对称，消除镜像导致的反面剔除
+        mesh.setMatrixAt(count, matrix);
+        mesh.setColorAt(count++, node.material.color);
+      }
+      mesh.count = count;
+      if (count) mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true;
+    }
+  };
+}
 
 // ---------- 海鸥：随机出现的鸟群，几秒内从画面一侧飞到另一侧 ----------
 const birdMat = new THREE.MeshStandardMaterial({ color: '#f0f0f0', roughness: 0.8, side: THREE.DoubleSide });
@@ -1613,15 +2153,22 @@ function coloredTris(points, tris) {
   g.computeVertexNormals();
   return g;
 }
-// 翅膀：内侧浅灰，翼尖黑色
+// 肩关节和腕关节分开，回收时外翼顺着气流向后弯。
 const gullWingGeo = coloredTris(
-  { rf: [0, 0, 0.16], rb: [0, 0, -0.14], ef: [0.55, 0.04, 0.12], eb: [0.55, 0.04, -0.2], tip: [1.2, -0.02, -0.32] },
-  [[['rf', '#b9bfc7'], ['rb', '#b9bfc7'], ['eb', '#b9bfc7']],
-   [['rf', '#b9bfc7'], ['eb', '#b9bfc7'], ['ef', '#b9bfc7']],
-   [['ef', '#8e959e'], ['eb', '#8e959e'], ['tip', '#161616']]]);
+  { rf: [0, 0, 0.14], rb: [0, 0, -0.22], ef: [0.55, 0.04, 0.18], eb: [0.55, 0.04, -0.15], mid: [0.3, 0.01, -0.23] },
+  [[['rf', '#fbfcff'], ['rb', '#b6c0cd'], ['mid', '#e9eff5']],
+   [['rf', '#fbfcff'], ['mid', '#e9eff5'], ['ef', '#c1cfdb']],
+   [['mid', '#e9eff5'], ['eb', '#ffffff'], ['ef', '#c1cfdb']]]);
+const gullTipGeo = coloredTris(
+  { f: [0, 0, 0.18], b: [0, 0, -0.15], m: [0.36, -0.02, 0.02], t: [0.73, -0.06, -0.28],
+    p: [0.43, -0.03, -0.20], q: [0.58, -0.05, -0.30] },
+  [[['f', '#c1cfdb'], ['b', '#ffffff'], ['m', '#8394a7']],
+   [['b', '#ffffff'], ['p', '#343a45'], ['m', '#8394a7']],
+   [['p', '#343a45'], ['q', '#101729'], ['m', '#8394a7']],
+   [['m', '#8394a7'], ['p', '#343a45'], ['t', '#101729']]]);
 const gullTailGeo = coloredTris(
-  { l: [-0.11, 0.02, -0.3], r: [0.11, 0.02, -0.3], t: [0, 0.04, -0.62] },
-  [[['l', '#e8eaec'], ['r', '#e8eaec'], ['t', '#9aa0a8']]]);
+  { l: [-0.16, 0.04, -0.59], r: [0.16, 0.04, -0.59], t: [0, 0.015, -0.18] },
+  [[['l', '#b6c0cd'], ['r', '#b6c0cd'], ['t', '#ffffff']]]);
 const gullBeakGeo = new THREE.ConeGeometry(0.028, 0.15, 6);
 gullBeakGeo.rotateX(Math.PI / 2);
 
@@ -1631,10 +2178,12 @@ function makeGull() {
   body.position.y = 0.32;
   root.add(body);
   part(critterSphere, gullWhiteMat, 0.16, 0.15, 0.42, 0, 0, 0, body).castShadow = true;
-  body.add(new THREE.Mesh(gullTailGeo, gullWingMat));
+  const tail = new THREE.Mesh(gullTailGeo, gullWingMat);
+  body.add(tail);
   const neck = new THREE.Group();
   neck.position.set(0, 0.08, 0.3);
   body.add(neck);
+  part(critterSphere, gullWhiteMat, 0.103, 0.125, 0.105, 0, 0.014, 0.018, neck);
   part(critterSphere, gullWhiteMat, 0.1, 0.1, 0.12, 0, 0.08, 0.06, neck).castShadow = true;
   const beak = new THREE.Mesh(gullBeakGeo, gullBeakMat);
   beak.position.set(0, 0.06, 0.22);
@@ -1655,7 +2204,11 @@ function makeGull() {
     const w = new THREE.Mesh(gullWingGeo, gullWingMat);
     w.castShadow = true;
     pivot.add(w);
-    wings.push(pivot);
+    const wrist = new THREE.Mesh(gullTipGeo, gullWingMat);
+    wrist.position.set(0.55, 0.04, 0);
+    wrist.castShadow = true;
+    pivot.add(wrist);
+    wings.push({ pivot, wrist });
     const hip = new THREE.Group();
     hip.position.set(s * 0.06, -0.1, 0);
     body.add(hip);
@@ -1665,38 +2218,51 @@ function makeGull() {
   }
   root.scale.setScalar(GULL_SCALE);
   scene.add(root);
-  return { root, body, neck, wings, legs, beakAnchor, walk: 0 };
+  return { root, body, tail, neck, wings, legs, beakAnchor, walk: 0 };
 }
 
 let gullEvent = null;
 let nextGullIn = 15 + Math.random() * 10;
 const gTmp = new THREE.Vector3();
-const camFrustum = new THREE.Frustum(), camProj = new THREE.Matrix4();
 const lerpAngle = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 function bezier(out, a, b, c, d, u) {
   const v = 1 - u;
   return out.set(0, 0, 0).addScaledVector(a, v * v * v).addScaledVector(b, 3 * v * v * u)
     .addScaledVector(c, 3 * v * u * u).addScaledVector(d, u * u * u);
 }
-// 只挑镜头里看得见的螃蟹下手
-function pickVisibleCrab() {
-  camProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-  camFrustum.setFromProjectionMatrix(camProj);
-  const list = critters.filter(c => c.kind === 'crab' && c.mode === 'normal'
-    && camFrustum.containsPoint(c.root.position) && c.root.position.distanceTo(camera.position) < 50);
-  return list.length ? list[Math.floor(Math.random() * list.length)] : null;
+// 优先在画面中央捕猎，给横向追逐留出距离。
+function pickVisibleCrab(manual = false) {
+  let best = null, score = Infinity;
+  for (const c of critters) {
+    if (c.kind !== 'crab' || c.mode !== 'normal') continue;
+    const p = gTmp.copy(c.root.position).project(camera);
+    if (Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) > 1) continue;
+    const cost = Math.abs(p.x) + Math.abs(p.y) * 0.6 + Math.random() * 0.35;
+    if (cost < score) { best = c; score = cost; }
+  }
+  if (best || !manual) return best;
+  // 近景只看得到很窄的一段潮线。主动点播时若没有猎物，让画外的一只从沙里探出。
+  const c = critters.find(c => c.kind === 'crab' && c.mode === 'hidden')
+         ?? critters.find(c => c.kind === 'crab' && c.mode === 'normal');
+  if (!c) return null;
+  const x = (Math.random() - 0.5) * 1.6, z = shoreZ(x) + 4.8;
+  const screen = gTmp.set(x, sandMeshHeight(x, z), z).project(camera);
+  if (Math.max(Math.abs(screen.x), Math.abs(screen.y), Math.abs(screen.z)) > 1) return null;
+  c.x = x; c.z = z;
+  c.root.position.set(x, sandMeshHeight(x, z) - 0.45, z);
+  c.root.visible = true;
+  c.mode = 'emerge'; c.sink = 1;
+  return c;
 }
 function startGullAttack(crab) {
-  const side = Math.random() < 0.5 ? -1 : 1;
+  const side = Math.abs(crab.x) < 3 ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(crab.x);
   const C = new THREE.Vector3(crab.x, sandMeshHeight(crab.x, crab.z), crab.z);
-  const S = C.clone().add(new THREE.Vector3(side * 38, 18, -32));        // 从海面上空、画面一侧飞来
-  const aDir = new THREE.Vector3(C.x - S.x, 0, C.z - S.z).normalize();
-  const L = C.clone().addScaledVector(aDir, -1.8);                       // 落在螃蟹前面一点
-  L.y = sandMeshHeight(L.x, L.z);
+  const S = C.clone().add(new THREE.Vector3(side * 43, 16, -30));
+  const dir = new THREE.Vector3(-side, 0, 0.28).normalize();
   gullEvent = {
-    g: makeGull(), crab, catchIt: Math.random() < 0.6, phase: 'approach', t: 0, T: 4.6,
-    A: S, B: S.clone().addScaledVector(aDir, 14).setY(S.y - 3), C: L.clone().addScaledVector(aDir, -7).setY(L.y + 3), D: L,
-    pos: S.clone(), heading: Math.atan2(aDir.x, aDir.z), pitch: 0, alerted: false, caught: false,
+    g: makeGull(), crab, catchIt: Math.random() < 0.68, phase: 'approach', t: 0, T: 3.35,
+    A: S, B: S.clone().add(new THREE.Vector3(-side * 14, -4, 20)), C: C.clone(), D: C, dir,
+    pos: S.clone(), heading: Math.atan2(-side * 14, 20), alerted: false, caught: false,
   };
 }
 function alertCrab(ev) {
@@ -1704,9 +2270,9 @@ function alertCrab(ev) {
   const c = ev.crab;
   if (c.mode !== 'normal') return;
   c.mode = 'flee';
-  c.fleeDir = new THREE.Vector3(c.x - ev.D.x, 0, c.z - ev.D.z).normalize().applyAxisAngle(UP, (Math.random() - 0.5) * 1.0);
+  c.fleeDir = ev.dir.clone().applyAxisAngle(UP, (Math.random() - 0.5) * 0.9);
   c.fleeSpeed = 2.6 + Math.random();
-  c.modeT = ev.catchIt ? 0.9 : 1.1;
+  c.modeT = ev.catchIt ? 0.75 : 0.95;
   c.next = ev.catchIt ? 'cower' : 'burrow';
 }
 function grabCrab(ev) {
@@ -1715,21 +2281,23 @@ function grabCrab(ev) {
   c.mode = 'caught';
   c.root.visible = true;
   ev.g.beakAnchor.add(c.root);
-  c.root.position.set(0, -0.1, 0.06);
-  c.root.rotation.set(0.4, Math.random() * 6.28, 0.5);
+  ev.gripYaw = c.heading - ev.heading;
+  ev.carryTime = ev.swing = ev.swingSpeed = 0;
   c.root.scale.setScalar(c.scale0 / GULL_SCALE);
   c.body.position.y = 0;
 }
 function beginTakeoff(ev) {
-  const side = Math.random() < 0.5 ? -1 : 1;
-  const out = new THREE.Vector3(side, 0, -0.35).normalize();             // 侧向飞出画面
   const fwd = new THREE.Vector3(Math.sin(ev.heading), 0, Math.cos(ev.heading));
+  const out = new THREE.Vector3(Math.sign(fwd.x) || 1, 0, -0.55).normalize();
   const p = ev.pos;
   ev.A = p.clone();
-  ev.B = p.clone().addScaledVector(fwd, 2).setY(p.y + 3);
-  ev.C = p.clone().addScaledVector(out, 22).setY(p.y + 10);
-  ev.D = p.clone().addScaledVector(out, 70).setY(p.y + 28);
-  ev.phase = 'takeoff'; ev.t = 0; ev.T = 5;
+  // 贝塞尔起始速度为 3(B-A)/T，蹬地后已带有明显的向前和向上速度。
+  ev.B = p.clone().addScaledVector(fwd, 10).setY(p.y + 8);
+  ev.C = p.clone().addScaledVector(out, 34).setY(p.y + 18);
+  ev.D = p.clone().addScaledVector(out, 78).setY(p.y + 24);
+  ev.phase = 'takeoff'; ev.t = 0; ev.T = 3.1;
+  ev.swingSpeed += 4.5;
+  emitSand(p, -fwd.x * 0.5, -fwd.z * 0.5, 6);
 }
 function endGullEvent() {
   const ev = gullEvent, c = ev.crab;
@@ -1743,7 +2311,26 @@ function endGullEvent() {
     c.mode = 'hidden'; c.sink = 1; c.root.visible = false; c.modeT = 20 + Math.random() * 15;
   }
   scene.remove(ev.g.root);
+  U.uGullContact.value.z = 0;
   gullEvent = null;
+}
+
+// 嘴衔住蟹壳边缘。抵消颈部和躯干转角，让蟹身受重力下垂，蹬地时因惯性往后摆。
+const gripInverse = new THREE.Quaternion();
+function swingCatch(ev, dt) {
+  const { g, crab, carryTime } = ev;
+  const hang = smoothstep(0.035, 0.29, carryTime);
+  const pull = ev.phase === 'takeoff' ? 0.34 : 0;
+  ev.swingSpeed += ((pull - ev.swing) * 68 - ev.swingSpeed * 7) * dt;
+  ev.swing += ev.swingSpeed * dt;
+  gripInverse.multiplyQuaternions(g.body.quaternion, g.neck.quaternion).invert();
+  crab.root.rotation.set(ev.swing, ev.gripYaw + hang * 0.18 * Math.sin(carryTime * 5),
+    hang * (1.24 + 0.11 * Math.sin(carryTime * 9)), 'XYZ');
+  crab.root.quaternion.premultiply(gripInverse);
+  // 以壳缘为转轴，消除摆动时蟹壳与喙尖之间的空隙。
+  crab.root.position.set(-0.16, -0.039, 0).multiplyScalar(hang * crab.scale0 / GULL_SCALE)
+    .applyQuaternion(crab.root.quaternion);
+  ev.carryTime += dt;
 }
 
 function updateGull(dt, e, rate) {
@@ -1758,79 +2345,123 @@ function updateGull(dt, e, rate) {
   }
   const ev = gullEvent, g = ev.g, cr = ev.crab;
   ev.t += dt;
-  let flap = 0, fold = 1, pitch = 0, neckX = 0, legsOut = 1, walkSwing = 0;
+  const t = ev.t, mix = THREE.MathUtils.lerp;
+  let fold = 1, flap = 0, wrist = 0, bank = 0, pitch = 0, neckX = 0, neckY = 0;
+  let tuck = 0, stride = 0, height = 0.34, fan = 0;
+  const next = phase => { ev.phase = phase; ev.t = 0; };
 
   if (ev.phase === 'approach' || ev.phase === 'takeoff') {
-    const u = Math.min(1, ev.t / ev.T);
-    const uu = ev.phase === 'approach' ? 1 - Math.pow(1 - u, 1.5) : Math.pow(u, 1.3);
-    bezier(ev.pos, ev.A, ev.B, ev.C, ev.D, uu);
-    bezier(gTmp, ev.A, ev.B, ev.C, ev.D, Math.min(1, uu + 0.01)).sub(ev.pos);
-    if (gTmp.lengthSq() > 1e-8) {
-      ev.heading = lerpAngle(ev.heading, Math.atan2(gTmp.x, gTmp.z), Math.min(1, dt * 6));
-      ev.pitch = Math.atan2(-gTmp.y, Math.hypot(gTmp.x, gTmp.z));
+    const landing = ev.phase === 'approach';
+    const u = Math.min(1, t / ev.T);
+    if (landing && !ev.alerted) {
+      // 俯冲时跟踪移动的猎物，最后半秒锁定落脚点。
+      ev.D.lerp(gTmp.set(cr.x, 0, cr.z).addScaledVector(ev.dir, -1.9), 1 - Math.exp(-7 * dt));
+      ev.D.y = sandMeshHeight(ev.D.x, ev.D.z);
+      ev.C.copy(ev.D).addScaledVector(ev.dir, -9).y += 1.2;
+      if (u > 0.84) alertCrab(ev);
     }
-    if (ev.phase === 'approach') {
-      // 先扇几下，然后滑翔下降，落地前抬头、猛扇翅膀减速、放下腿
-      const flare = smoothstep(0.8, 1.0, u);
-      fold = 0;
-      pitch = THREE.MathUtils.lerp(ev.pitch * 0.7, -0.7, flare);
-      flap = flare > 0 ? Math.sin(ev.t * 15) * 0.85 + 0.1
-           : u < 0.22 ? Math.sin(ev.t * 9) * 0.6 + 0.1 : 0.1 + Math.sin(ev.t * 2) * 0.06;
-      legsOut = flare;
-      if (!ev.alerted && u > 0.7) alertCrab(ev);
-      if (u >= 1) { ev.phase = 'land'; ev.t = 0; }
+    const v = landing ? u * (1.22 - 0.22 * u) : u;
+    bezier(ev.pos, ev.A, ev.B, ev.C, ev.D, v);
+    // 以航线切向定姿，转弯时内侧翅膀压低。
+    const tangent = bezier(gTmp, ev.A, ev.B, ev.C, ev.D, v + 0.001).sub(ev.pos);
+    const heading = Math.atan2(tangent.x, tangent.z);
+    const turn = lerpAngle(ev.heading, heading, 1) - ev.heading;
+    ev.heading += turn * (1 - Math.exp(-dt * 10));
+    bank = THREE.MathUtils.clamp(-turn * 1.7, -0.52, 0.52);
+    pitch = Math.atan2(-tangent.y, Math.hypot(tangent.x, tangent.z)) * 0.68;
+    fold = 0;
+    if (landing) {
+      const flare = smoothstep(0.76, 1, u);
+      const beat = 1 - smoothstep(0.10, 0.32, u) + smoothstep(0.72, 0.91, u);
+      pitch = mix(pitch, -0.32, flare);
+      neckX = -pitch * 0.65 + 0.2;
+      flap = 0.13 + 0.06 * Math.sin(3 * t) + beat * (0.53 * Math.cos((t - ev.T) * 15) + flare * 0.22);
+      wrist = 0.24 * beat * Math.sin((t - ev.T) * 15) - 0.1;
+      tuck = 1 - flare;
+      fan = flare;
+      if (u >= 1) { next('land'); emitSand(ev.pos, -ev.dir.x * 0.35, -ev.dir.z * 0.35, 4); }
     } else {
-      fold = 1 - smoothstep(0, 0.08, u);
-      pitch = THREE.MathUtils.lerp(-0.5, ev.pitch * 0.6, smoothstep(0, 0.3, u));
-      flap = Math.sin(ev.t * 11) * 0.75 + 0.1;
-      legsOut = 1 - smoothstep(0.08, 0.3, u);
+      // 首次下扑承接蓄力时已经高举的翅膀，几次有力扑翼后转入滑翔。
+      const beat = 1 - smoothstep(1.1, 2.2, t);
+      const ph = 12 * t + 4 * (1 - Math.exp(-2.5 * t));
+      flap = 0.15 + Math.cos(ph) * (0.08 + 0.76 * beat);
+      wrist = 0.34 * Math.sin(ph) * beat - 0.1;
+      pitch = mix(-0.38, pitch, smoothstep(0, 0.38, t));
+      height += 0.05 * (1 - Math.cos(ph)) * beat;
+      tuck = smoothstep(0.025, 0.29, t);
+      neckX = -pitch * 0.65 + (ev.caught ? 0.12 : 0);
+      fan = 1 - smoothstep(0.2, 1, t);
       if (u >= 1) { endGullEvent(); return; }
     }
   } else if (ev.phase === 'land') {
-    const k = Math.min(1, ev.t / 0.5);
-    pitch = THREE.MathUtils.lerp(-0.7, 0, k);
-    fold = k;
-    flap = Math.sin(ev.t * 15) * 0.6 * (1 - k);
-    if (k >= 1) { ev.phase = 'chase'; ev.t = 0; }
+    const k = smoothstep(0, 0.29, t);
+    height -= 0.075 * Math.sin(k * Math.PI);
+    pitch = mix(-0.32, 0.12, k);
+    neckX = mix(0.41, 0.23, k);
+    flap = 0.85 * Math.cos(t * 12);
+    fold = smoothstep(0.06, 0.29, t);
+    fan = 1 - k;
+    ev.pos.addScaledVector(ev.dir, dt * 5 * (1 - k));
+    if (k === 1) next('chase');
   } else if (ev.phase === 'chase') {
-    // 收起翅膀快步追上去
     gTmp.set(cr.x - ev.pos.x, 0, cr.z - ev.pos.z);
-    const dist = gTmp.length();
-    ev.heading = lerpAngle(ev.heading, Math.atan2(gTmp.x, gTmp.z), Math.min(1, dt * 8));
-    const reach = 0.5 * GULL_SCALE + 0.15;   // 低头就能啄到的距离
-    if (dist > reach + 0.05 && ev.t < 6) {
-      ev.pos.addScaledVector(gTmp.normalize(), Math.min(dist - reach, 2.8 * dt));
-      g.walk += dt * 16;
-      walkSwing = Math.sin(g.walk) * 0.5;
-    } else { ev.phase = 'peck'; ev.t = 0; }
+    const dist = gTmp.length(), reach = 0.47 * GULL_SCALE;
+    const aim = Math.atan2(gTmp.x, gTmp.z);
+    ev.heading = lerpAngle(ev.heading, aim, 1 - Math.exp(-dt * 14));
+    const step = THREE.MathUtils.clamp(dist - reach, -dt * 2, dt * 4.8);
+    ev.pos.addScaledVector(gTmp.normalize(), step);
+    g.walk += Math.abs(step) * 5.6;
+    const run = smoothstep(0, 0.48, Math.abs(dist - reach));
+    stride = Math.sin(g.walk) * 0.62 * run;
+    height += Math.abs(stride) * 0.055;
+    pitch = 0.12 * run;
+    neckX = 0.23 + 0.1 * Math.sin(g.walk * 2) * run;
+    if (Math.abs(dist - reach) < 0.055 && Math.cos(aim - ev.heading) > 0.99 && cr.mode !== 'flee') next('peck');
   } else if (ev.phase === 'peck') {
-    const per = 0.38, n = Math.floor(ev.t / per), k = (ev.t % per) / per;
-    const dip = Math.sin(k * Math.PI);
-    neckX = dip * 1.2;
-    pitch = dip * 0.35;
-    if (ev.catchIt && !ev.caught && n >= 1 && k > 0.5 && cr.root.visible) grabCrab(ev);
-    if (n >= (ev.caught ? 2 : 4)) { ev.phase = ev.caught ? 'hold' : 'look'; ev.t = 0; }
-  } else if (ev.phase === 'hold' || ev.phase === 'look') {
-    // 叼住了就抬头；扑空了就左右张望一下
-    neckX = ev.phase === 'hold' ? -0.35 : 0;
-    g.neck.rotation.y = ev.phase === 'look' ? Math.sin(ev.t * 5) * 0.6 : 0;
-    if (ev.t > 0.8) { g.neck.rotation.y = 0; beginTakeoff(ev); }
+    // 短促试探，探头快、收颈慢。喙尖落在蟹壳上时才挂接。
+    const dip = smoothstep(0.06, 0.18, t) * (1 - smoothstep(0.20, 0.47, t));
+    const pull = smoothstep(0.20, 0.47, t);
+    pitch = 0.31 * dip - 0.08 * pull;
+    neckX = 0.23 + 0.52 * dip - 0.4 * pull - 0.12 * Math.sin(Math.PI * segK(t, 0, 0.06));
+    height -= 0.03 * dip;
+    if (t >= 0.18 && ev.catchIt && !ev.caught && cr.mode === 'cower') grabCrab(ev);
+    if (t >= 0.47) next('ready');
+  } else if (ev.phase === 'ready') {
+    const pause = ev.caught ? 0.11 : 0.45;
+    const k = smoothstep(pause, pause + 0.2, t);
+    const crouch = Math.sin(k * Math.PI);
+    pitch = mix(-0.08, -0.38, k) + 0.16 * crouch;
+    height -= 0.09 * crouch;
+    neckX = mix(-0.17, ev.caught ? 0.37 : 0.25, k);
+    if (!ev.caught) neckY = 0.5 * Math.sin(t * 12) * (1 - k);
+    fold = 1 - k;
+    flap = 0.99;
+    wrist = -0.1;
+    fan = k;
+    if (k === 1) beginTakeoff(ev);
   }
   if (ev.phase !== 'approach' && ev.phase !== 'takeoff') ev.pos.y = sandMeshHeight(ev.pos.x, ev.pos.z);
 
   g.root.position.copy(ev.pos);
+  const altitude = ev.pos.y - sandMeshHeight(ev.pos.x, ev.pos.z);
+  U.uGullContact.value.set(ev.pos.x, ev.pos.z, 0.46 * (1 - smoothstep(0, 0.95, altitude)), ev.heading);
   g.root.rotation.y = ev.heading;
-  g.body.rotation.x = pitch;
-  g.body.position.y = 0.32 + Math.abs(walkSwing) * 0.05;
-  g.neck.rotation.x = neckX;
-  for (const w of g.wings) w.rotation.set(0, fold * 1.45, flap * (1 - fold) - fold * 0.1);
-  g.legs.forEach((leg, i) => { leg.rotation.x = (1 - legsOut) * 1.4 + (i ? -walkSwing : walkSwing); });
+  g.body.rotation.set(pitch, 0, bank);
+  g.body.position.y = height;
+  g.neck.rotation.set(neckX, neckY, -bank * 0.7);
+  g.tail.scale.x = 0.68 + fan * 0.82;
+  g.tail.rotation.x = fan * 0.16;
+  for (const w of g.wings) {
+    w.pivot.rotation.set(0, fold * 1.23, mix(flap, -0.08, fold));
+    w.wrist.rotation.set(0, 0.47 * fold, mix(wrist, 0.07, fold));
+    w.wrist.scale.x = 1 - 0.45 * fold;
+  }
+  g.legs.forEach((leg, i) => {
+    leg.rotation.x = -pitch + tuck * 1.32 + (i ? -stride : stride);
+    leg.scale.y = Math.min(1, (height - 0.10) / 0.24);
+  });
+  if (ev.caught) swingCatch(ev, dt);
 }
-// 按 G 立刻叫一只海鸥来（方便观看）
-window.addEventListener('keydown', ev => {
-  if (ev.code === 'KeyG' && !gullEvent) { const c = pickVisibleCrab(); if (c) startGullAttack(c); }
-});
-
 // ---------- 灯光 ----------
 const sunLight = new THREE.DirectionalLight(0xffffff, 1);
 sunLight.castShadow = true;
@@ -1850,10 +2481,10 @@ const KEYS = [
   { e: -0.50, zen: '#040a1c', hor: '#0c1830', sun: '#ff6a2a', glow: 0.0 },
   { e: -0.18, zen: '#0a1638', hor: '#2a2a50', sun: '#ff5a2a', glow: 0.25 },
   { e: -0.06, zen: '#1b2d63', hor: '#b8607a', sun: '#ff5a24', glow: 0.9 },
-  { e:  0.02, zen: '#2f5492', hor: '#ff8c55', sun: '#ff6a26', glow: 1.3 },
-  { e:  0.10, zen: '#3f78c4', hor: '#ffc48e', sun: '#ffae62', glow: 0.7 },
-  { e:  0.28, zen: '#2f70d2', hor: '#a8ccee', sun: '#fff0d8', glow: 0.18 },
-  { e:  0.70, zen: '#1d5cc6', hor: '#b6d6f4', sun: '#fffaf2', glow: 0.1 },
+  { e:  0.02, zen: '#494584', hor: '#ff7961', sun: '#ff792d', glow: 0.95 },
+  { e:  0.10, zen: '#355ea0', hor: '#ffa87d', sun: '#ffac5a', glow: 0.65 },
+  { e:  0.28, zen: '#1369cf', hor: '#8fd3f5', sun: '#ffe6c2', glow: 0.15 },
+  { e:  0.70, zen: '#0061c5', hor: '#79d7fa', sun: '#fff6df', glow: 0.05 },
 ].map(k => ({ e: k.e, zen: new THREE.Color(k.zen), hor: new THREE.Color(k.hor), sun: new THREE.Color(k.sun), glow: k.glow }));
 
 const pal = { zen: new THREE.Color(), hor: new THREE.Color(), sun: new THREE.Color(), glow: 0 };
@@ -1868,7 +2499,7 @@ function samplePalette(e) {
   pal.glow = a.glow + (b.glow - a.glow) * s;
 }
 
-const DEEP = new THREE.Color('#0a3550'), SHALLOW = new THREE.Color('#3fb5a5'), SAND_GROUND = new THREE.Color('#8a7656');
+const DEEP = new THREE.Color('#005284'), SHALLOW = new THREE.Color('#19e1c2'), SAND_GROUND = new THREE.Color('#e8bb84');
 const WHITE = new THREE.Color(1, 1, 1);
 const tint = new THREE.Color(), tmp = new THREE.Color();
 
@@ -1883,8 +2514,9 @@ const sunDir = new THREE.Vector3(), moonDir = new THREE.Vector3();
 
 function updateDayCycle(p) {
   const th = thetaAt(p);
-  sunDir.set(-Math.cos(th) * 0.8, Math.sin(th) * 0.95, -1).normalize();
-  moonDir.set(Math.cos(th) * 0.7, -Math.sin(th) * 0.9, -1).normalize();
+  const arc = 0.054 + 0.124 * smoothstep(0.48, 1.14, camera.aspect);
+  sunDir.set(-Math.cos(th) * arc, Math.sin(th) * 0.95, -1).normalize().applyAxisAngle(UP, skyYaw);
+  moonDir.set(Math.cos(th) * arc, -Math.sin(th) * 0.9, -1).normalize().applyAxisAngle(UP, skyYaw);
   const e = sunDir.y;
   samplePalette(e);
 
@@ -1919,7 +2551,7 @@ function updateDayCycle(p) {
   moonLight.position.copy(sunLight.target.position).addScaledVector(moonDir, 150);
   hemi.color.copy(pal.zen).lerp(pal.hor, 0.4);
   hemi.groundColor.copy(SAND_GROUND).multiplyScalar(light);
-  hemi.intensity = 0.3 + 0.85 * day + 0.5 * night;   // 夜里稍亮一点，沙滩上的海龟才看得清
+  hemi.intensity = 0.58 + 1.05 * day + 0.45 * night;
 
   scene.fog.color.copy(pal.hor);
   renderer.toneMappingExposure = 0.85 + 0.6 * night;
@@ -1928,24 +2560,24 @@ function updateDayCycle(p) {
 }
 
 // ---------- 天气 ----------
-// cover 云量（null = 多云时随时间自然变化）、ov 阴天程度、storm 风暴暗度、rain 雨量、wind 风力、sea 浪高倍数、fog 雾、bolt 是否打雷
+// sea 控制长周期涌浪，chop 控制短风浪、破碎带、冲滩和白沫。
 const WEATHER = {
-  clear:    { cover: 0.12, ov: 0,    storm: 0,    rain: 0,    wind: 0.8, sea: 0.9,  fog: 0,    bolt: 0 },
-  cloudy:   { cover: null, ov: 0,    storm: 0,    rain: 0,    wind: 1.0, sea: 1.0,  fog: 0,    bolt: 0 },
-  overcast: { cover: 1,    ov: 0.85, storm: 0.15, rain: 0,    wind: 1.2, sea: 1.1,  fog: 0.3,  bolt: 0 },
-  drizzle:  { cover: 1,    ov: 0.9,  storm: 0.3,  rain: 0.3,  wind: 1.3, sea: 1.15, fog: 0.5,  bolt: 0 },
-  rain:     { cover: 1,    ov: 1,    storm: 0.65, rain: 1,    wind: 2.2, sea: 1.6,  fog: 1,    bolt: 0 },
-  storm:    { cover: 1,    ov: 1,    storm: 0.85, rain: 0.85, wind: 2.6, sea: 1.8,  fog: 0.85, bolt: 1 },
+  clear:    { cover: 0.12, ov: 0,    storm: 0,    rain: 0,    wind: 0.7, sea: 0.54, chop: 0.03, fog: 0,    bolt: 0 },
+  cloudy:   { cover: null, ov: 0,    storm: 0,    rain: 0,    wind: 1.0, sea: 1.00, chop: 0.23, fog: 0,    bolt: 0 },
+  overcast: { cover: 1,    ov: 0.85, storm: 0.15, rain: 0,    wind: 1.2, sea: 1.35, chop: 0.38, fog: 0.3,  bolt: 0 },
+  drizzle:  { cover: 1,    ov: 0.9,  storm: 0.3,  rain: 0.3,  wind: 1.4, sea: 1.52, chop: 0.52, fog: 0.5,  bolt: 0 },
+  rain:     { cover: 1,    ov: 1,    storm: 0.65, rain: 1,    wind: 2.2, sea: 2.08, chop: 0.76, fog: 1,    bolt: 0 },
+  storm:    { cover: 1,    ov: 1,    storm: 0.85, rain: 0.85, wind: 2.6, sea: 2.78, chop: 1.00, fog: 0.85, bolt: 1 },
 };
 let weatherName = 'cloudy';
-const W = { cover: 0.6, ov: 0, storm: 0, rain: 0, wind: 1, sea: 1, fog: 0, bolt: 0, wet: 0 };
+const W = { ...WEATHER.cloudy, cover: 0.6, wet: 0 };
 
 // 雨丝：一团跟着镜头走的短线段，按雨量决定画多少条，在着色器里下落、循环
 const RAIN_N = 16000;
 const rainMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: U.uTime, uRain: U.uRain, uWind: U.uWind, uRainCol: { value: new THREE.Color() } },
+  uniforms: { uTime: U.uTime, uRain: U.uRain, uWind: U.uWind, uDrift: { value: 0 }, uRainCol: { value: new THREE.Color() } },
   vertexShader: /* glsl */`
-    uniform float uTime, uRain, uWind;
+    uniform float uTime, uRain, uWind, uDrift;
     attribute vec4 aSeed;
     attribute float aEnd;
     varying float vA;
@@ -1953,7 +2585,7 @@ const rainMat = new THREE.ShaderMaterial({
       vec3 box = vec3(60.0, 36.0, 60.0);
       float speed = 26.0 + aSeed.w * 8.0;
       vec3 dir = normalize(vec3(uWind * 0.16, -1.0, 0.04 * uWind));      // 风越大雨越斜
-      vec3 p = aSeed.xyz * box + dir * speed * uTime;
+      vec3 p = aSeed.xyz * box + vec3(0.16 * uDrift, -uTime, 0.04 * uDrift) * speed;
       p = cameraPosition + mod(p - cameraPosition + box * 0.5, box) - box * 0.5;
       p -= dir * aEnd * (0.5 + 0.5 * uRain) * (0.8 + aSeed.w * 0.6);   // 沿下落方向拉出一小段雨丝
       float dist = length(p - cameraPosition);
@@ -1969,7 +2601,7 @@ const rainMat = new THREE.ShaderMaterial({
     }`,
   transparent: true, depthWrite: false,
 });
-{
+const rain = (() => {
   const seed = new Float32Array(RAIN_N * 8), end = new Float32Array(RAIN_N * 2);
   for (let i = 0; i < RAIN_N; i++) {
     const s = [Math.random(), Math.random(), Math.random(), Math.random()];
@@ -1983,7 +2615,8 @@ const rainMat = new THREE.ShaderMaterial({
   rain.frustumCulled = false;
   rain.renderOrder = 2;
   scene.add(rain);
-}
+  return rain;
+})();
 
 // 闪电：一道带分叉的亮带劈向远处海面，配合几下快速明灭；也有只在云里闪的
 const boltMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.5, 3.6, 4.5), transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide });
@@ -2061,8 +2694,9 @@ function grayOf(c, dark) {
 // 在 updateDayCycle 算好晴天的光照之后，按天气再修正一遍（天空发灰、阳光变弱、雾变浓……）
 function updateWeather(dt, dynCover, e) {
   const tg = WEATHER[weatherName];
-  const k = Math.min(1, dt * 0.5);                      // 约 2~3 秒平滑过渡
-  for (const key of ['ov', 'storm', 'rain', 'wind', 'sea', 'fog', 'bolt']) W[key] += (tg[key] - W[key]) * k;
+  const k = 1 - Math.exp(-dt * 0.82);
+  for (const key of ['ov', 'storm', 'rain', 'wind', 'chop', 'fog', 'bolt']) W[key] += (tg[key] - W[key]) * k;
+  W.sea += (tg.sea - W.sea) * (1 - Math.exp(-dt * 0.46));   // 风停后仍留一阵长涌浪
   W.cover += ((tg.cover ?? dynCover) - W.cover) * k;
   W.wet = Math.min(1, Math.max(0, W.wet + (W.rain > 0.05 ? dt * 0.08 * W.rain : -dt * 0.01)));   // 下雨慢慢淋湿，雨停慢慢变干
   const day = smoothstep(-0.1, 0.35, e);
@@ -2072,10 +2706,18 @@ function updateWeather(dt, dynCover, e) {
   U.uOvercast.value = W.ov;
   U.uStorm.value = W.storm;
   U.uRain.value = W.rain;
+  rain.visible = W.rain > 0.001;
   U.uWetness.value = W.wet;
   U.uSea.value = W.sea;
+  U.uChop.value = W.chop;
+  // 积分推进相位，切换天气时保持现有浪头的位置。
+  U.uSeaTime.value += dt * (0.87 + 0.27 * W.chop);
+  U.uWindTime.value += dt * (0.72 + 0.68 * W.chop);
+  updateSurf(dt);
+  spindrift.visible = W.chop > 0.38 && quality !== 'low';
   U.uFog.value = W.fog;
   U.uWind.value = W.wind;
+  rainMat.uniforms.uDrift.value += dt * W.wind;
   U.uFlash.value = flash;
 
   const ov = W.ov, clear = 1 - ov;
@@ -2088,16 +2730,18 @@ function updateWeather(dt, dynCover, e) {
   U.uNight.value *= 1 - 0.95 * ov;                     // 阴雨天的夜里看不到月亮和星星
   U.uMoonI.value *= 1 - 0.95 * ov;
   const dim = 1 - 0.45 * W.storm;
-  U.uDeep.value.multiplyScalar(dim);
-  U.uShallow.value.lerp(grayOf(U.uShallow.value, 1), ov * 0.4).multiplyScalar(dim);
+  U.uDeep.value.multiplyScalar(dim * (1 - 0.38 * W.storm));
+  U.uShallow.value.lerp(grayOf(U.uShallow.value, 0.72), ov * 0.5).multiplyScalar(dim * (1 - 0.5 * W.storm));
+  U.uFoamCol.value.lerp(grayOf(U.uFoamCol.value, 0.72), ov).multiplyScalar(1 - 0.27 * W.storm).addScalar(flash);
 
   sunLight.intensity *= Math.max(0, 1 - 1.1 * ov);     // 阴天几乎没有直射光，影子也就淡没了
+  sunLight.shadow.autoUpdate = !sunLight.shadow.map || sunLight.intensity > 0.001;
   moonLight.intensity *= 1 - 0.9 * ov;
-  hemi.color.copy(U.uZenith.value).lerp(U.uHorizon.value, 0.4);
+  hemi.color.copy(U.uZenith.value).lerp(U.uHorizon.value, 0.55).lerp(WHITE, day * 0.32);
   hemi.intensity = hemi.intensity * (1 - 0.35 * W.storm) + ov * 0.5 * day + flash * 2.0;
   flashLight.intensity = flash * 3;
-  scene.fog.color.copy(U.uHorizon.value);
-  scene.fog.density = 0.0045 * (1 + 2.5 * W.fog);
+  scene.fog.color.copy(U.uHorizon.value).multiplyScalar(1 - 0.55 * W.storm).addScalar(flash * 0.3);
+  scene.fog.density = 0.0045 * (1 + 1.45 * W.fog);
   renderer.toneMappingExposure *= 1 - 0.15 * W.storm;
   rainMat.uniforms.uRainCol.value.copy(U.uHorizon.value).lerp(U.uZenith.value, 0.3).multiplyScalar(1.6).addScalar(0.08 + flash);
 }
@@ -2170,10 +2814,28 @@ function flipperGeo(pts, thick) {
 const frontFlipperGeo = flipperGeo([[0, 0.09], [0.2, 0.12], [0.45, 0.08], [0.7, -0.02], [0.82, -0.12], [0.72, -0.15], [0.45, -0.11], [0.2, -0.09], [0, -0.07]], 0.03);
 const rearFlipperGeo = flipperGeo([[0, 0.07], [0.15, 0.1], [0.28, 0.06], [0.33, -0.03], [0.26, -0.11], [0.12, -0.1], [0, -0.06]], 0.03);
 const shellTex = makeCarapaceTexture();
+// 腹甲的盾片分缝，翻身时也能看清背腹和身体方向。
+const bellyTex = (() => {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 128;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffe4a7'; ctx.fillRect(0, 0, 128, 128);
+  ctx.lineWidth = 2; ctx.strokeStyle = '#c59558';
+  for (const y of [18, 36, 57, 84, 108]) {
+    ctx.beginPath(); ctx.moveTo(0, y - 9); ctx.quadraticCurveTo(34, y + 4, 64, y);
+    ctx.quadraticCurveTo(94, y + 4, 128, y - 9); ctx.stroke();
+  }
+  ctx.fillStyle = '#c59558'; ctx.fillRect(63, 0, 2, 128);
+  const { position, uv } = turtlePlastronGeo.attributes;
+  for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i) * 0.5 + 0.5, position.getZ(i) * 0.5 + 0.5);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+})();
 const ADULT_MATS = {
   shell: new THREE.MeshStandardMaterial({ map: shellTex, roughness: 0.55 }),
-  belly: new THREE.MeshStandardMaterial({ color: '#d9c48a', roughness: 0.7 }),
-  skin: new THREE.MeshStandardMaterial({ color: '#76643f', roughness: 0.75 }),
+  belly: new THREE.MeshStandardMaterial({ map: bellyTex, roughness: 0.7 }),
+  skin: new THREE.MeshStandardMaterial({ color: '#778849', roughness: 0.65 }),
 };
 const HATCH_MATS = {
   shell: new THREE.MeshStandardMaterial({ map: shellTex, color: '#8a8478', roughness: 0.6 }),
@@ -2192,7 +2854,7 @@ function makeTurtle(size, m, shadow) {
   shell.scale.set(0.55, 0.26, 0.75);
   body.add(shell);
   const belly = new THREE.Mesh(turtlePlastronGeo, m.belly);
-  belly.scale.set(0.5, 0.07, 0.7);
+  belly.scale.set(0.55, 0.07, 0.75);
   body.add(belly);
   const neck = new THREE.Group();
   neck.position.set(0, 0, 0.66);
@@ -2231,11 +2893,6 @@ function poseTurtleCrawl(T, ph, amp, alternate = false) {
   T.rear.forEach((r, i) => r.rotation.set(0, 0.9 + Math.sin(ph + (i ? Math.PI : 0)) * 0.3 * amp, -0.1));
   T.neck.rotation.set(-0.1 + Math.sin(ph + 1) * 0.12 * amp, 0, 0);
 }
-function poseTurtleFlail(T, t) {
-  T.front.forEach((f, i) => f.rotation.set(0, 0.2 + Math.sin(t * 9 + i * 1.7) * 0.7, Math.sin(t * 7.3 + i) * 0.6));
-  T.rear.forEach((r, i) => r.rotation.set(0, 0.9 + Math.sin(t * 8 + i * 2.1) * 0.5, Math.sin(t * 6.1 + i) * 0.5));
-  T.neck.rotation.set(Math.sin(t * 3.1) * 0.5, Math.sin(t * 2.3) * 0.4, 0);
-}
 // 一下一下地划：k 是这段路的进度，返回身体实际走到哪（只在后划时前进）、划水相位、身体抬起量
 function strokeProgress(k, n) {
   const c = k * n, i = Math.min(Math.floor(c), n - 1), local = c - i;
@@ -2244,29 +2901,33 @@ function strokeProgress(k, n) {
 }
 const tangentHeading = (curve, s) => { const t = curve.getTangentAt(Math.min(0.999, Math.max(0.001, s))); return Math.atan2(t.x, t.z); };
 // 不同翻滚角下，身体最低点到原点的距离（正放时是腹甲，翻过来是背甲）
-function turtleSupport(roll) {
+function turtleSupport(roll, pitch) {
   const c = Math.cos(roll), s = Math.sin(roll), hb = c >= 0 ? 0.07 : 0.26;
-  return Math.sqrt((0.55 * s) ** 2 + (hb * c) ** 2);
+  return Math.hypot(Math.cos(pitch) * Math.hypot(0.55 * s, hb * c), 0.75 * Math.sin(pitch));
 }
 
 // 刨沙时飞溅的沙粒
 const SPRAY_N = 120;
-const sprayMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 5, 4), new THREE.MeshStandardMaterial({ color: '#d8c08c', roughness: 1 }), SPRAY_N);
+const sprayMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 5, 4), new THREE.MeshStandardMaterial({ roughness: 1 }), SPRAY_N);
 sprayMesh.frustumCulled = false;
+sprayMesh.count = 0;
 scene.add(sprayMesh);
 const spray = Array.from({ length: SPRAY_N }, () => ({ life: 0, p: new THREE.Vector3(), v: new THREE.Vector3(), s: 0 }));
 let sprayNext = 0, sprayAcc = 0;
-function emitSand(pos, dirX, dirZ, n) {
+const sandGrain = new THREE.Color('#d8c08c'), seaDrop = new THREE.Color('#d6fcff');
+function emitSand(pos, dirX, dirZ, n, splash = false) {
   for (let i = 0; i < n; i++) {
     const s = spray[sprayNext];
+    s.color = splash ? seaDrop : sandGrain;
     sprayNext = (sprayNext + 1) % SPRAY_N;
     s.life = 1;
     s.p.copy(pos);
     s.v.set(dirX * (1 + Math.random() * 2) + (Math.random() - 0.5) * 1.2, 1.5 + Math.random() * 2, dirZ * (1 + Math.random() * 2) + (Math.random() - 0.5) * 1.2);
-    s.s = 0.02 + Math.random() * 0.025;
+    s.s = (0.02 + Math.random() * 0.025) * (splash ? 1.7 : 1);
   }
 }
 function updateSpray(dt) {
+  let count = 0;
   for (let i = 0; i < SPRAY_N; i++) {
     const s = spray[i];
     if (s.life > 0) {
@@ -2275,13 +2936,16 @@ function updateSpray(dt) {
       s.life -= dt * 1.2;
       if (s.p.y < sandMeshHeight(s.p.x, s.p.z)) s.life = 0;
     }
+    if (s.life <= 0) continue;
     dummy.position.copy(s.p);
     dummy.rotation.set(0, 0, 0);
-    dummy.scale.setScalar(s.life > 0 ? s.s : 0);
+    dummy.scale.setScalar(s.s);
     dummy.updateMatrix();
-    sprayMesh.setMatrixAt(i, dummy.matrix);
+    sprayMesh.setMatrixAt(count, dummy.matrix);
+    sprayMesh.setColorAt(count++, s.color);
   }
-  sprayMesh.instanceMatrix.needsUpdate = true;
+  sprayMesh.count = count;
+  if (count) sprayMesh.instanceColor.needsUpdate = sprayMesh.instanceMatrix.needsUpdate = true;
 }
 
 // 海龟爬过留下的痕迹：中间腹甲拖出的浅沟 + 两侧前鳍划出的斜纹，沿路径逐段显露
@@ -2572,58 +3236,140 @@ function endHatching(ev) {
 let washed = null;
 let nextWashedIn = 30 + Math.random() * 40;
 function startWashedTurtle() {
-  const x = (Math.random() - 0.5) * 24;
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const span = Math.min(15, controls.getDistance() * Math.min(camera.aspect * 0.56, 0.67));
+  const x = (Math.random() - 0.5) * span, z = shoreZ(x);
+  const impact = 1.86 + Math.random() * 0.39 - 0.52 * W.chop;
+  const attempts = [];
+  let time = impact + 0.65;
+  for (let i = 0, n = 1 + Math.floor(Math.random() * 3); i < n; i++) {
+    const duration = 0.7 + Math.random() * 0.45;
+    attempts.push({ time, duration, strength: 0.48 + Math.random() * 0.28 + i * 0.12 });
+    time += duration + 0.35 + Math.random() * 0.6;
+  }
   washed = {
-    T: makeTurtle(1.1, ADULT_MATS, true), t: 0, px: x, pz: 0,
-    z0: shoreZ(x) - 6, z1: shoreZ(x) + 2.8 + Math.random() * 1.5,
-    yaw: Math.random() * 6.28, spin: Math.random() < 0.5 ? -1 : 1, fd: Math.random() < 0.5 ? -1 : 1,
-    cycle: 0, sinkT: 0,
+    T: makeTurtle(1.36, ADULT_MATS, true), t: 0, x, z: z + 3.65 + Math.random() * 1.25 + 2.75 * W.chop,
+    side, angle: side * (0.65 + Math.random() * 1.4), drift: 1.4 + Math.random() * 2.4,
+    impact, attempts, flip: time, seed: Math.random() * 6.28, tempo: 0.86 + Math.random() * 0.35,
+    travel: 0, yaw: 0, sinkT: 0, swim: 0, lastStroke: -1,
   };
 }
+
+// 侧身时收起贴地的鳍。一侧撑沙，另一侧向外划，头和后鳍稍晚跟上。
+function poseWashedTurtle(w, roll, effort, paddle, turn, stroke, swim) {
+  const { T, t, seed, side } = w;
+  const ph = t * 6.6 * w.tempo + seed + 0.72 * Math.sin(t * 3.3 + seed);
+  const mix = THREE.MathUtils.lerp, inverted = -Math.cos(roll);
+  const crawl = smoothstep(w.flip + 0.64, w.flip + 1.18, t);
+  for (let i = 0; i < 2; i++) {
+    const sign = i ? 1 : -1, low = Math.max(0, -sign * Math.sin(roll));
+    const q = ph + i * 2.45 + sign * 0.42 * Math.sin(t * 4.1);
+    const brace = sign === side ? effort : 0;
+    const sweep = 0.32 + 0.78 * Math.cos(q) * paddle;
+    const lift = -0.22 * inverted + 0.56 * Math.sin(q) * paddle;
+    const f = T.front[i], r = T.rear[i];
+    const step = stroke + sign * (0.23 + 0.55 * turn);
+    // 伸鳍、抬起、向后推沙。入水后划幅放大。
+    const reach = 0.26 + 0.67 * Math.cos(step) - sign * turn * 0.34;
+    const push = -0.035 + 0.41 * Math.max(0, Math.sin(step)) + swim * 0.42 * Math.sin(step);
+    f.rotation.set(
+      mix(0.32 * Math.cos(q + 1.2) * paddle, 0.16 * Math.cos(step), crawl),
+      mix(mix(sweep, 0.16, brace) + low * 1.15, reach, crawl),
+      mix(mix(lift, 0.31, brace) - 0.62 * low, push, crawl)
+    );
+    r.rotation.set(
+      mix(-0.18 * Math.sin(q), 0.13 * Math.cos(step), crawl),
+      mix(0.91 + 0.55 * paddle * Math.cos(q - 1.3) + low * 0.55, 0.97 - 0.32 * Math.sin(step), crawl),
+      mix(-0.15 * inverted + 0.42 * paddle * Math.sin(q - 0.9) - 0.45 * low, 0.03 + 0.15 * Math.sin(step), crawl)
+    );
+  }
+  T.neck.position.z = 0.66 - 0.09 * effort + 0.024 * Math.sin(ph * 0.67);
+  T.neck.rotation.set(
+    mix(0.12 + 0.32 * Math.sin(ph * 0.52) - 0.33 * effort, -0.29 + 0.15 * Math.sin(stroke + 1.2), crawl),
+    mix(0.36 * Math.sin(t * 2.8 + seed) + side * effort * 0.38, turn * 0.55 + 0.12 * Math.sin(stroke), crawl),
+    0.15 * Math.cos(ph * 0.53) * (1 - crawl)
+  );
+}
+
 function updateWashed(dt) {
-  const w = washed, T = w.T;
-  w.t += dt;
-  const t = w.t, ph = (a, b) => segK(t, a, b);
-  const upside = 3 * Math.PI * w.fd;
-  let roll, lift = 0;
-  if (t < 1.6) {                                              // 被浪卷着翻滚上岸
-    const k = ph(0, 1.6);
-    w.pz = THREE.MathUtils.lerp(w.z0, w.z1, 1 - (1 - k) ** 2);
-    roll = upside * smoothstep(0, 1, k);
-    lift = Math.sin(Math.PI * k) * 0.7;
-    w.yaw += dt * 2 * w.spin;
-    poseTurtleFlail(T, t);
-  } else if (t < 8.6) {
-    if (t < 4.5) roll = upside + Math.sin(t * 2.4) * 0.15;                               // 四脚朝天乱划
-    else if (t < 5.3) roll = upside + w.fd * 0.9 * Math.sin(Math.PI * ph(4.5, 5.3));    // 用力一撑，没翻过去
-    else if (t < 6.4) roll = upside + Math.sin(t * 2.6) * 0.18;
-    else if (t < 7.3) {                                                                  // 再来一次，翻过来了
-      const k = ph(6.4, 7.3);
-      roll = upside + w.fd * Math.PI * smoothstep(0, 1, k);
-      lift = Math.sin(Math.PI * k) * 0.25;
-    } else {                                                                             // 踉跄几下，转向大海
-      const k = ph(7.3, 8.6);
-      roll = upside + w.fd * Math.PI + Math.sin(k * Math.PI * 3) * 0.25 * (1 - k);
-      w.yaw = lerpAngle(w.yaw, Math.PI, Math.min(1, dt * 2));
-    }
-    if (t < 7.3) poseTurtleFlail(T, t);
-    else poseTurtleCrawl(T, t * 6, 0.6);
-  } else {                                                    // 一下一下爬回海里
-    roll = upside + w.fd * Math.PI;
-    w.yaw = lerpAngle(w.yaw, Math.PI, Math.min(1, dt * 3));
-    w.cycle += dt * 0.9;
-    const local = w.cycle % 1;
-    const step = local > 0.5 ? 2.4 * Math.sin((local - 0.5) * 2 * Math.PI) * dt : 0;
+  const w = washed, { T, side, angle, impact, flip, seed } = w;
+  const t = w.t += dt, since = t - impact, righting = t - flip;
+  const arrived = 1 - (1 - segK(t, 0, impact)) ** 1.75;
+  const afloat = 1 - smoothstep(-0.65, 0.12, since);
+  const settle = Math.max(0, since);
+  let effort = 0, rock = 0;
+  for (const a of w.attempts) {
+    const k = segK(t, a.time, a.time + a.duration);
+    const push = smoothstep(0, 0.56, k) - smoothstep(0.56, 1, k);
+    effort += push;
+    rock += a.strength * (push - 0.23 * Math.sin(k * Math.PI * 2));
+  }
+  // 撑起、越过支点、侧落，落地后余摆逐渐衰减。
+  const brace = smoothstep(-0.18, 0.35, righting);
+  const over = smoothstep(0.22, 0.82, righting);
+  const upright = smoothstep(0.72, 1.23, righting);
+  const rebound = Math.max(0, righting - 0.82);
+  effort += brace * (1 - over);
+  const paddle = 0.32 + 0.48 * afloat + 0.48 * effort + 0.21 * Math.sin(t * 4.3 + seed);
+  const wobble = 0.32 * Math.sin(13 * settle) * Math.exp(-3.8 * settle) + 0.14 * Math.sin(t * 5 + seed) * paddle;
+  let roll = side * (Math.PI * smoothstep(0.17, 0.96, t / impact) + 0.88 * brace + (Math.PI - 0.88) * over
+    + (rock + wobble) * (1 - over) + 0.22 * Math.sin(rebound * 15) * Math.exp(-4.6 * rebound));
+  let pitch = afloat * (0.27 * Math.sin(t * 5.8 + seed) - 0.18)
+    + (1 - upright) * (0.12 * Math.sin(t * 4.3) * paddle + effort * 0.16);
+  let lift = 0, stroke = 0, turn = 0, swim = 0;
+  if (righting <= 0.82) {
+    // 前段顺浪斜冲，在沙坡上减速。翻身时重心横移约半个背甲宽，避免原地打转。
+    const shift = -side * (0.32 * rock + 0.33 * brace + 0.57 * over) * T.size;
+    w.px = w.x - side * w.drift * (1 - arrived) + Math.cos(angle) * shift + 0.36 * Math.sin(Math.PI * arrived);
+    w.pz = w.z - 11.5 * (1 - arrived) - Math.sin(angle) * shift;
+    w.yaw = angle - side * (1.35 * (1 - arrived) + rock * 0.22 + 0.2 * over) + 0.09 * Math.sin(4 * t + seed) * (1 - over);
+  } else {
+    // 短划转向，再按每次后划的实际进度位移，避免帧率改变爬行距离。
+    const cycle = rebound * w.tempo;
+    const k = cycle % 1;
+    stroke = 2 * Math.PI * k;
+    const waterDepth = sampleShore(w.px) - sandMeshHeight(w.px, w.pz);
+    w.swim += (smoothstep(0.035, 0.32, waterDepth) - w.swim) * (1 - Math.exp(-6 * dt));
+    swim = w.swim;
+    const travel = Math.floor(cycle) + smoothstep(0.43, 1, k);
+    // 水开始托住身体后，前鳍回收时仍能向前滑行，退水稍微加速。
+    const glide = 1.08 - THREE.MathUtils.clamp(sampleShore(w.px, flow), -0.36, 0.36);
+    const step = (travel - w.travel) * (0.92 + 0.24 * swim) + dt * swim * glide;
+    w.travel = travel;
+    const target = side * Math.PI + 0.13 * Math.sin(rebound * 1.5 + seed);
+    turn = THREE.MathUtils.clamp(lerpAngle(w.yaw, target, 1) - w.yaw, -1, 1);
+    w.yaw = lerpAngle(w.yaw, target, 1 - Math.exp(-dt * (0.85 + 2.2 * Math.max(0, -Math.sin(stroke)))));
     w.px += Math.sin(w.yaw) * step;
     w.pz += Math.cos(w.yaw) * step;
-    poseTurtleCrawl(T, local * Math.PI * 2, 1);
-    if (w.pz < shoreZ(w.px) - 2) w.sinkT += dt;
-    lift = -w.sinkT * 0.5;
-    if (w.sinkT > 1.5) { removeMesh(T.root); washed = null; return; }
+    pitch += upright * (0.057 + 0.042 * Math.sin(stroke - 0.7)) + swim * 0.07 * Math.sin(stroke);
+    roll += upright * (0.054 * Math.sin(stroke) + 0.06 * turn);
+    lift += upright * 0.048 * Math.max(0, -Math.sin(stroke)) * (1 - swim);
+    if (swim > 0.18 && k >= 0.43 && w.lastStroke !== Math.floor(cycle)) {
+      w.lastStroke = Math.floor(cycle);
+      U.uStroke.value.set(w.px, w.pz, elapsed, swim);
+    }
+    if (w.pz < shoreZ(w.px) - 5) w.sinkT += dt;
+    pitch += 0.15 * smoothstep(0, 0.95, w.sinkT);
+    if (w.sinkT > 2.9) {
+      U.uTurtleContact.value.z = 0;
+      removeMesh(T.root);
+      washed = null;
+      return;
+    }
   }
+  const crest = (0.43 + 0.22 * W.chop) * smoothstep(0, 0.52, t) * (1 - smoothstep(-0.68, 0.24, since));
+  U.uWash.value.set(w.px, w.pz - 0.32, crest);
+  poseWashedTurtle(w, roll, effort, paddle, turn, stroke, swim);
   T.roll.rotation.z = roll;
-  T.root.rotation.y = w.yaw;
-  T.root.position.set(w.px, sandMeshHeight(w.px, w.pz) + turtleSupport(roll) * T.size + lift, w.pz);
+  T.root.rotation.set(pitch, w.yaw + upright * 0.06 * Math.sin(stroke), 0, 'YXZ');
+  const floor = sandMeshHeight(w.px, w.pz) + turtleSupport(roll, pitch) * T.size;
+  const surface = sampleShore(w.px) + crest * 0.93;
+  const submerge = 0.43 * (1 - smoothstep(0, 0.55, t)) + 0.55 * smoothstep(0, 2.65, w.sinkT);
+  const buoyancy = surface - 0.11 - submerge + 0.046 * Math.sin(t * 5.8 + seed);
+  T.root.position.set(w.px, floor + Math.max(0, buoyancy - floor) * Math.max(afloat, swim) + lift, w.pz);
+  U.uTurtleContact.value.set(w.px, w.pz, 0.65 * (1 - afloat) * (1 - swim), w.yaw);
+  if (t - dt < 0.7 && t >= 0.7) emitSand(T.root.position, side * 0.5, 0.8, 18, true);
+  if (righting >= 0.82 && righting - dt < 0.82) emitSand(T.root.position, -side * Math.cos(angle), 0.35, 9);
 }
 
 let night = null, nightId = 0, turtleInit = false, forceTurtleNight = false, gameT = 0;
@@ -2666,22 +3412,28 @@ function updateTurtles(dt, gdt, e) {
   }
   updateSpray(dt);
 }
-window.addEventListener('keydown', ev => {
-  if (ev.code === 'KeyT' && !washed) startWashedTurtle();
-  if (ev.code === 'KeyN') {         // 跳到刚入夜，并保证这一晚有产蛋和孵化
+function triggerEvent(code) {
+  if (code === 'KeyG' && !gullEvent) {
+    const crab = pickVisibleCrab(true);
+    if (crab) startGullAttack(crab);
+  }
+  if (code === 'KeyT' && !washed) startWashedTurtle();
+  if (code === 'KeyN') {         // 跳到刚入夜，并保证这一晚有产蛋和孵化
     setRealtime(false);
+    if (!playing) togglePlay();
     endNight();
     forceTurtleNight = true;
     p = (NIGHT_START + 0.0005) % 1;
   }
-});
+}
 
 // ---------- 界面 ----------
 const elClock = document.getElementById('clock');
 const elPhase = document.getElementById('phase');
 const slider = document.getElementById('timeline');
 const playBtn = document.getElementById('play');
-let p = 0, speed = 1, playing = true, scrubbing = false;
+const viewBtn = document.getElementById('view');
+let p = pAtTheta(0.044), speed = 1, playing = true, scrubbing = false;
 // 支持 ?t=0.4（0~1 的一天中的位置）和 &paused=1，方便分享某个时刻
 {
   const q = new URLSearchParams(location.search);
@@ -2726,7 +3478,20 @@ const togglePlay = () => {
   playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
 };
 playBtn.addEventListener('click', togglePlay);
-window.addEventListener('keydown', ev => { if (ev.code === 'Space') { ev.preventDefault(); togglePlay(); } });
+viewBtn.addEventListener('click', () => {
+  const visible = viewBtn.getAttribute('aria-expanded') !== 'true';
+  viewBtn.setAttribute('aria-expanded', String(visible));
+  const label = visible ? '隐藏控制面板' : '显示控制面板';
+  viewBtn.setAttribute('aria-label', label);
+  viewBtn.title = label + ' (H)';
+});
+document.querySelectorAll('[data-event]').forEach(btn => btn.addEventListener('click', () => triggerEvent(btn.dataset.event)));
+window.addEventListener('keydown', ev => {
+  if (ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+  if (ev.code === 'Space') { ev.preventDefault(); togglePlay(); }
+  else if (ev.code === 'KeyH') viewBtn.click();
+  else triggerEvent(ev.code);
+});
 document.querySelectorAll('button[data-s]').forEach(btn => btn.addEventListener('click', () => {
   speed = parseFloat(btn.dataset.s);
   setRealtime(false);
@@ -2736,9 +3501,9 @@ if (new URLSearchParams(location.search).get('realtime') === '1') setRealtime(tr
 // ---------- 画质 ----------
 // pr：渲染分辨率；sky：天空相对画面的分辨率（<1 时先画到小纹理再铺满）；level：着色器细节
 const QUALITY = {
-  high:   { pr: Math.min(devicePixelRatio, 1.5),     sky: 1,    level: 2, shadow: 2048 },
-  medium: { pr: Math.min(devicePixelRatio, 1) * 0.8, sky: 0.5,  level: 1, shadow: 2048 },
-  low:    { pr: Math.min(devicePixelRatio, 1) * 0.6, sky: 0.35, level: 0, shadow: 1024 },
+  high:   { pr: Math.min(devicePixelRatio, 1.5),     sky: 1,    level: 2, shadow: 2048, water: [384, 256] },
+  medium: { pr: Math.min(devicePixelRatio, 1) * 0.8, sky: 0.5,  level: 1, shadow: 2048, water: [304, 208] },
+  low:    { pr: Math.min(devicePixelRatio, 1) * 0.6, sky: 0.35, level: 0, shadow: 1024, water: [208, 160] },
 };
 const skyScene = new THREE.Scene();
 let skyRT = null, quality = null;
@@ -2751,6 +3516,10 @@ function resizeSkyRT() {
 function applyQuality(name) {
   if (!QUALITY[name]) name = 'medium';
   const q = QUALITY[name];
+  if (quality !== name) {
+    water.geometry.dispose();
+    water.geometry = waterGeometry(...q.water);
+  }
   quality = name;
   renderer.setPixelRatio(q.pr);
   renderer.setSize(innerWidth, innerHeight);
@@ -2767,6 +3536,7 @@ function applyQuality(name) {
   }
   if (sunLight.shadow.mapSize.x !== q.shadow) {
     sunLight.shadow.mapSize.set(q.shadow, q.shadow);
+    sunLight.shadow.needsUpdate = true;
     if (sunLight.shadow.map) { sunLight.shadow.map.dispose(); sunLight.shadow.map = null; }
   }
   document.querySelectorAll('button[data-q]').forEach(b => b.classList.toggle('on', b.dataset.q === name));
@@ -2801,9 +3571,11 @@ function phaseName(th, e, hours) {
 
 // ---------- 动画循环 ----------
 const clock = new THREE.Clock();
+document.addEventListener('visibilitychange', () => clock.start());
 let elapsed = 0, cloudTime = 0;
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(clock.getDelta(), 0.1);
+  // 较慢的设备也按真实耗时推进；切回后台标签页时不补算离开的整段时间。
+  const dt = Math.min(clock.getDelta(), 0.25);
   elapsed += dt;
   if (realtime && !scrubbing) p = clockP();
   else if (playing && !scrubbing) p = (p + dt * speed / CYCLE) % 1;
@@ -2820,17 +3592,26 @@ renderer.setAnimationLoop(() => {
   const wind = (1 + 0.5 * Math.sin(elapsed * 0.23)) * W.wind;
   for (const c of crowns) {
     const gust = 0.04 * (W.wind - 1) * (1 + Math.sin(elapsed * 0.9 + c.seed * 0.7));   // 大风时整体被吹向陆地一侧
-    c.crown.rotation.z = Math.sin(elapsed * 0.8 * (0.7 + 0.3 * W.wind) + c.seed) * 0.03 * wind;
+    c.crown.rotation.z = Math.sin(U.uWindTime.value * 0.9 + c.seed) * 0.03 * wind;
     c.crown.rotation.x = Math.sin(elapsed * 0.6 + c.seed * 1.3) * 0.02 * wind + gust;
   }
 
   const eventRate = realtime || !playing ? 1 : speed;   // 鸟群、海鸥出现的频率
   updateBirds(dt, e, eventRate);
-  for (const c of critters) c.update(dt, elapsed);
-  updateGull(dt, e, eventRate);
-  updateTurtles(dt, dt * timeRate, e);
+  // 短促的啄食和蹬地也要在低帧率下完整经过接触点。
+  const steps = Math.max(1, Math.ceil(dt * (gullEvent ? 60 : 20)));
+  const step = dt / steps;
+  const quarry = gullEvent?.crab;
+  for (const c of critters) if (c !== quarry) c.update(dt, elapsed);
+  for (let i = 0; i < steps; i++) {
+    if (quarry) quarry.update(step, elapsed - dt + (i + 1) * step);
+    updateGull(step, e, eventRate);
+  }
+  const turtleSteps = Math.max(1, Math.ceil(dt * 20));
+  for (let i = 0; i < turtleSteps; i++) updateTurtles(dt / turtleSteps, dt * timeRate / turtleSteps, e);
 
   controls.update();
+  focusShore();
   // 沙丘起伏后，防止镜头钻进沙里
   const minCamY = sandMeshHeight(camera.position.x, camera.position.z) + 1.2;
   if (camera.position.y < minCamY) camera.position.y = minCamY;
@@ -2863,7 +3644,7 @@ renderer.setAnimationLoop(() => {
 
 window.addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
+  frameBeach();
   renderer.setSize(innerWidth, innerHeight);
   resizeSkyRT();
 });
